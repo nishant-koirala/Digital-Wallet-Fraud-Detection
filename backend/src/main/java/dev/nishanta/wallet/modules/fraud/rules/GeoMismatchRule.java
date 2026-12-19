@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.LocalDateTime;
 
 @Component
 public class GeoMismatchRule implements FraudRule {
@@ -46,18 +47,23 @@ public class GeoMismatchRule implements FraudRule {
                 prev.getLatitude().doubleValue(), prev.getLongitude().doubleValue(),
                 transaction.getLatitude().doubleValue(), transaction.getLongitude().doubleValue());
 
-        double hoursElapsed = Duration.between(prev.getCreatedAt(), transaction.getCreatedAt()).toSeconds() / 3600.0;
+        LocalDateTime currentTime = transaction.getCreatedAt() != null
+                ? transaction.getCreatedAt()
+                : LocalDateTime.now();
+        double hoursElapsed = Duration.between(prev.getCreatedAt(), currentTime).toSeconds() / 3600.0;
 
         // Guard against divide-by-zero / near-zero time (two transactions
         // essentially simultaneous) — treat as maximally suspicious if
         // there's real distance but ~no time elapsed.
-        if (hoursElapsed <= 0.001) {
-            return (distanceKm > 1.0) ? FraudSeverity.MAJOR : FraudSeverity.NONE;
+        if (distanceKm <= config.getMaxGeoDistanceKm()) {
+            return FraudSeverity.NONE;
         }
 
-        double impliedSpeedKmh = distanceKm / hoursElapsed;
+        double impliedSpeedKmh = hoursElapsed <= 0.001
+                ? Double.POSITIVE_INFINITY
+                : distanceKm / hoursElapsed;
 
-        return (impliedSpeedKmh > MAX_PLAUSIBLE_SPEED_KMH) ? FraudSeverity.MAJOR : FraudSeverity.NONE;
+        return impliedSpeedKmh > MAX_PLAUSIBLE_SPEED_KMH ? FraudSeverity.MAJOR : FraudSeverity.MINOR;
     }
 
 
@@ -67,8 +73,4 @@ public class GeoMismatchRule implements FraudRule {
         return "GEO_MISMATCH";
     }
 
-    @Override
-    public boolean isAsync() {
-        return true;
-    }
 }
