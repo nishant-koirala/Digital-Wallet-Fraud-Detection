@@ -227,6 +227,37 @@
   }
 }
 
+.contact-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-main);
+    font-size: 1rem;
+  }
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  flex-wrap: wrap;
+
+  .contact-value {
+    word-break: break-all;
+  }
+
+  .contact-buttons {
+    display: flex;
+    gap: 0.4rem;
+  }
+}
+
 .why-section {
   h2 {
     margin: 0 0 0.75rem;
@@ -265,16 +296,48 @@
   }
 
   textarea {
+    width: 100%;
+    box-sizing: border-box;
     min-height: 6rem;
     resize: vertical;
+    max-height: 10rem;
   }
 }
 
-.decision-actions {
+.quick-notes {
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+
+  .quick-note-chip {
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+}
+
+.review-actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 1rem 0 0.25rem;
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
+
+  > button {
+    flex: 1;
+  }
+
+  .hold-note {
+    flex-basis: 100%;
+  }
 }
 
 .hold-note {

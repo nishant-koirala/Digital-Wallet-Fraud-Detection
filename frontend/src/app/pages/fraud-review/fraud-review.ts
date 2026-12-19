@@ -13,6 +13,9 @@ interface FraudItem {
   riskScore: number;
   amount: number;
   flaggedAt: string;
+  customerName: string;
+  customerEmail: string;
+  customerPhone: string;
 }
 
 const RULE_INFO: Record<string, { label: string; explain: string }> = {
@@ -49,6 +52,11 @@ const RULE_INFO: Record<string, { label: string; explain: string }> = {
   styleUrl: './fraud-review.scss'
 })
 export class FraudReview implements OnInit {
+  readonly quickNotes: string[] = [
+    'Called the customer, confirmed it was them',
+    'Customer denied making this transfer',
+    'Could not reach the customer'
+  ];
   readonly ShieldAlert = ShieldAlert;
   private fraudService = inject(FraudService);
   private toastService = inject(ToastService);
@@ -86,7 +94,10 @@ export class FraudReview implements OnInit {
             .filter(rule => rule.length > 0),
           riskScore: f.riskScore,
           amount: f.amount || 0,
-          flaggedAt: f.flaggedAt
+          flaggedAt: f.flaggedAt,
+          customerName: f.customerName ?? '',
+          customerEmail: f.customerEmail ?? '',
+          customerPhone: f.customerPhone ?? ''
         }));
         this.items.set(mapped);
         this.totalPages.set(res.totalPages || 1);
@@ -106,6 +117,31 @@ export class FraudReview implements OnInit {
 
   ruleExplain(code: string): string {
     return RULE_INFO[code]?.explain || 'Flagged by a fraud rule.';
+  }
+
+  telLink(item: FraudItem): string {
+    return `tel:${item.customerPhone.replace(/\s/g, '')}`;
+  }
+
+  mailLink(item: FraudItem): string {
+    const name = item.customerName || 'there';
+    const subject = 'Security check on your recent transfer';
+    const body = `Hello ${name},\n\nWe are reviewing a transfer of Rs. ${item.amount.toFixed(2)} (reference ${item.id.slice(0, 8)}) from your wallet that was held for a security check. Please confirm whether you made this transfer.\n\nThank you.`;
+    return `mailto:${item.customerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  async copy(text: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      this.toastService.success(`${label} copied`);
+    } catch {
+      this.toastService.error('Could not copy');
+    }
+  }
+
+  useQuickNote(text: string) {
+    const currentNote = this.note();
+    this.note.set((currentNote ? `${currentNote}; ${text}` : text).slice(0, 500));
   }
 
   shortWallet(id: string): string {

@@ -107,6 +107,42 @@
         </div>
       </div>
 
+      <section class="contact-card">
+        <h2>Contact customer</h2>
+        <div class="contact-row">
+          <strong>Name</strong>
+          @if (item.customerName) {
+            <span class="contact-value">{{ item.customerName }}</span>
+          } @else {
+            <span class="contact-value text-slate">Name not on file</span>
+          }
+        </div>
+        <div class="contact-row">
+          <strong>Phone</strong>
+          @if (item.customerPhone) {
+            <span class="contact-value">{{ item.customerPhone }}</span>
+            <div class="contact-buttons">
+              <a class="btn btn-outline btn-sm" [href]="telLink(item)">Call</a>
+              <button type="button" class="btn btn-outline btn-sm" (click)="copy(item.customerPhone, 'Phone number')">Copy</button>
+            </div>
+          } @else {
+            <span class="contact-value text-slate">No phone number on file</span>
+          }
+        </div>
+        <div class="contact-row">
+          <strong>Email</strong>
+          @if (item.customerEmail) {
+            <span class="contact-value">{{ item.customerEmail }}</span>
+            <div class="contact-buttons">
+              <a class="btn btn-outline btn-sm" [href]="mailLink(item)">Email</a>
+              <button type="button" class="btn btn-outline btn-sm" (click)="copy(item.customerEmail, 'Email')">Copy</button>
+            </div>
+          } @else {
+            <span class="contact-value text-slate">No email on file</span>
+          }
+        </div>
+      </section>
+
       <section class="why-section">
         <h2>Why this was held</h2>
         @for (rule of item.rules; track rule) {
@@ -122,13 +158,18 @@
         <textarea id="review-note" class="form-control" [ngModel]="note()"
                   (ngModelChange)="note.set($event)" maxlength="500"
                   placeholder="Add a note (optional), for example: called the customer, confirmed it was them"></textarea>
+        <div class="quick-notes">
+          @for (text of quickNotes; track text) {
+            <button type="button" class="quick-note-chip" (click)="useQuickNote(text)">{{ text }}</button>
+          }
+        </div>
       </div>
 
-      <div class="decision-actions">
+      <div class="review-actions">
         <button class="btn btn-success" (click)="decide('approve')" [disabled]="submitting()">Allow transfer</button>
         <button class="btn btn-danger" (click)="decide('reject')" [disabled]="submitting()">Block transfer</button>
+        <p class="hold-note">Allow releases the money to the receiver. Block cancels the transfer.</p>
       </div>
-      <p class="hold-note">Allow releases the money to the receiver. Block cancels the transfer.</p>
     </div>
   </app-modal>
 }

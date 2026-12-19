@@ -10,6 +10,9 @@ export interface FraudFlagDto {
   amount: number;
   flaggedAt: string;
   walletId: string;
+  customerName?: string | null;
+  customerEmail?: string | null;
+  customerPhone?: string | null;
 }
 
 @Injectable({
