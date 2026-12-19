@@ -14,6 +14,7 @@ interface Transaction {
   id: string;
   name: string;
   meta: string;
+  status: string;
   amount: number;
   time: string;
   isOutgoing: boolean;
@@ -98,6 +99,26 @@ export class Dashboard implements OnInit {
     return this.authService.isAdmin;
   }
 
+  statusLabel(status: string): string {
+    switch (status) {
+      case 'COMPLETED': return 'Completed';
+      case 'PENDING': return 'Pending';
+      case 'FAILED': return 'Failed';
+      case 'FLAGGED': return 'On hold for review';
+      default: return status;
+    }
+  }
+
+  statusClass(status: string): string {
+    switch (status) {
+      case 'COMPLETED': return 'completed';
+      case 'PENDING': return 'pending';
+      case 'FAILED': return 'failed';
+      case 'FLAGGED': return 'flagged';
+      default: return 'pending';
+    }
+  }
+
   fetchBalance() {
     this.walletService.getBalance().subscribe({
       next: (res) => {
@@ -128,6 +149,7 @@ export class Dashboard implements OnInit {
             id: t.id,
             name: txName,
             meta: t.status,
+            status: t.status,
             amount: displayAmount,
             time: new Date(t.createdAt).toLocaleDateString(),
             isOutgoing: isOutgoing

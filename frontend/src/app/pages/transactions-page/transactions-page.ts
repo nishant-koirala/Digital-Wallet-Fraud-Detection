@@ -4,11 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { WalletService } from '../../services/wallet.service';
 import { AuthService } from '../../services/auth.service';
 import { LucideAngularModule, Download, Upload } from 'lucide-angular';
+import { RouterLink } from '@angular/router';
 
 interface Transaction {
   id: string;
   name: string;
   meta: string;
+  status: string;
   amount: number;
   time: string;
   isOutgoing: boolean;
@@ -17,7 +19,7 @@ interface Transaction {
 @Component({
   selector: 'app-transactions-page',
   standalone: true,
-  imports: [CommonModule, FormsModule, LucideAngularModule],
+  imports: [CommonModule, FormsModule, LucideAngularModule, RouterLink],
   templateUrl: './transactions-page.html',
   styleUrl: './transactions-page.scss'
 })
@@ -44,6 +46,26 @@ export class TransactionsPage implements OnInit {
     return filtered;
   });
 
+  statusLabel(status: string): string {
+    switch (status) {
+      case 'COMPLETED': return 'Completed';
+      case 'PENDING': return 'Pending';
+      case 'FAILED': return 'Failed';
+      case 'FLAGGED': return 'On hold for review';
+      default: return status;
+    }
+  }
+
+  statusClass(status: string): string {
+    switch (status) {
+      case 'COMPLETED': return 'completed';
+      case 'PENDING': return 'pending';
+      case 'FAILED': return 'failed';
+      case 'FLAGGED': return 'flagged';
+      default: return 'pending';
+    }
+  }
+
   ngOnInit() {
     this.fetchTransactions();
   }
@@ -59,6 +81,7 @@ export class TransactionsPage implements OnInit {
             id: t.id,
             name: t.toWallet?.id ? 'Transfer' : 'Deposit/System',
             meta: t.status,
+            status: t.status,
             amount: displayAmount,
             time: new Date(t.createdAt).toLocaleDateString(),
             isOutgoing: isOutgoing

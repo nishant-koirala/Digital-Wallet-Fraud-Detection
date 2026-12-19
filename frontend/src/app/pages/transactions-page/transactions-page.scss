@@ -62,6 +62,11 @@
           }
         }
       }
+
+      .statement-button {
+        padding: 0.25rem 0.75rem;
+        font-size: 0.8rem;
+      }
     }
   }
   
@@ -79,6 +84,12 @@
     padding: 1.25rem 1rem;
     border-radius: var(--border-radius-md);
     border-bottom: 1px solid var(--color-border);
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
     
     &:hover {
       background-color: var(--color-surface-hover);
@@ -98,6 +109,11 @@
       justify-content: center;
       background: rgba(16, 185, 129, 0.1);
       color: var(--color-confirm-green);
+
+      .transaction-icon {
+        width: 1.2rem;
+        height: 1.2rem;
+      }
       &.outgoing {
         background: rgba(239, 68, 68, 0.1);
         color: var(--color-signal-red);

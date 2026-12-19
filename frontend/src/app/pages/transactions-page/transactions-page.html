@@ -1,7 +1,7 @@
 <div class="transactions-container">
   <div class="header">
     <h2>All Transactions</h2>
-    <a href="/" class="back-link text-slate">Back to Dashboard</a>
+    <a routerLink="/" class="back-link text-slate">Back to Dashboard</a>
   </div>
 
   <div class="recent-transactions">
@@ -9,8 +9,8 @@
       
       <div class="filters">
         <div style="display: flex; gap: 8px;">
-          <button class="btn" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;" (click)="downloadStatement('pdf')">↓ PDF</button>
-          <button class="btn" style="padding: 0.25rem 0.75rem; font-size: 0.8rem;" (click)="downloadStatement('csv')">↓ CSV</button>
+          <button class="btn statement-button" (click)="downloadStatement('pdf')">↓ PDF</button>
+          <button class="btn statement-button" (click)="downloadStatement('csv')">↓ CSV</button>
         </div>
         <input type="text" class="search-input" placeholder="Search..." [ngModel]="searchQuery()" (ngModelChange)="searchQuery.set($event)">
         
@@ -25,19 +25,22 @@
     <ul class="transaction-list">
       @for (t of filteredTransactions(); track t.id) {
         <li class="transaction-row" (click)="openTransaction(t)">
-          <div class="tx-left" style="display: flex; align-items: center; gap: 1rem;">
+          <div class="tx-left">
             <div class="icon-circle" [class.outgoing]="t.isOutgoing">
-              <lucide-icon [img]="t.isOutgoing ? Upload : Download" style="width: 1.2rem; height: 1.2rem;"></lucide-icon>
+              <lucide-icon [img]="t.isOutgoing ? Upload : Download" class="transaction-icon"></lucide-icon>
             </div>
             <div class="details">
               <span class="name">{{ t.name }}</span>
-              <span class="meta">{{ t.meta }}</span>
+              @if (t.meta !== t.status) {
+                <span class="meta">{{ t.meta }}</span>
+              }
             </div>
           </div>
           <div class="amount-status">
             <span class="amount" [class.positive]="t.amount > 0">
               {{ t.amount > 0 ? '+' : '' }} Rs. {{ (t.amount > 0 ? t.amount : -t.amount) | number:'1.2-2' }}
             </span>
+            <span class="status-chip" [ngClass]="statusClass(t.status)">{{ statusLabel(t.status) }}</span>
             <span class="status">{{ t.time }}</span>
           </div>
         </li>
@@ -70,6 +73,13 @@
         <span class="label">Identifier</span>
         <span class="value">{{ selectedTransaction()!.meta }}</span>
       </div>
+      <div class="detail-row">
+        <span class="label">Status</span>
+        <span class="value"><span class="status-chip" [ngClass]="statusClass(selectedTransaction()!.status)">{{ statusLabel(selectedTransaction()!.status) }}</span></span>
+      </div>
+      @if (selectedTransaction()!.status === 'FLAGGED') {
+        <p class="hold-note">This transfer is on hold for a security review. Your money has not moved yet. Our team may contact you to confirm it was you.</p>
+      }
       <div class="detail-row">
         <span class="label">Time</span>
         <span class="value">{{ selectedTransaction()!.time }}</span>
