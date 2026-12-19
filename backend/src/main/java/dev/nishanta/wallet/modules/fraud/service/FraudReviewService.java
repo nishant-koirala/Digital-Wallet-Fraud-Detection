@@ -6,6 +6,8 @@ import dev.nishanta.wallet.common.exception.NotFoundException;
 import dev.nishanta.wallet.modules.fraud.domain.FraudFlag;
 import dev.nishanta.wallet.modules.fraud.domain.ReviewDecision;
 import dev.nishanta.wallet.modules.fraud.dto.FraudFlagResponse;
+import dev.nishanta.wallet.modules.fraud.dto.ReviewedFlagResponse;
+import dev.nishanta.wallet.modules.fraud.dto.ReviewSummaryResponse;
 import dev.nishanta.wallet.modules.fraud.dto.ReviewResponse;
 import dev.nishanta.wallet.modules.fraud.repository.FraudFlagRepository;
 import dev.nishanta.wallet.modules.transaction.domain.Transaction;
@@ -19,6 +21,8 @@ import dev.nishanta.wallet.modules.wallet.service.WalletLockingService;
 import dev.nishanta.wallet.modules.wallet.service.WalletLockingService.WalletPair;
 import dev.nishanta.wallet.modules.audit.service.AuditService;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -64,6 +68,39 @@ public class FraudReviewService {
     public org.springframework.data.domain.Page<FraudFlagResponse> listPending(org.springframework.data.domain.Pageable pageable) {
         return fraudFlagRepository.findByReviewed(false, pageable)
                 .map(this::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<ReviewedFlagResponse> listReviewed(ReviewDecision decision, Pageable pageable) {
+        Page<FraudFlag> flags = decision == null
+                ? fraudFlagRepository.findByReviewed(true, pageable)
+                : fraudFlagRepository.findByReviewedAndReviewDecision(true, decision, pageable);
+        return flags.map(this::toReviewedResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public ReviewSummaryResponse reviewSummary() {
+        return new ReviewSummaryResponse(
+                fraudFlagRepository.countByReviewDecision(ReviewDecision.APPROVED),
+                fraudFlagRepository.countByReviewDecision(ReviewDecision.REJECTED));
+    }
+
+    private ReviewedFlagResponse toReviewedResponse(FraudFlag flag) {
+        Transaction transaction = flag.getTransaction();
+        User reviewedBy = flag.getReviewedBy();
+        User customer = transaction.getFromWallet().getUser();
+        return new ReviewedFlagResponse(
+                transaction.getId(),
+                flag.getRuleTriggered(),
+                flag.getRiskScore(),
+                flag.getReviewDecision() == null ? "" : flag.getReviewDecision().name(),
+                transaction.getAmount(),
+                flag.getCreatedAt(),
+                flag.getReviewedAt(),
+                reviewedBy == null ? null : reviewedBy.getName(),
+                flag.getReviewNote(),
+                transaction.getFromWallet().getId(),
+                customer == null ? null : customer.getName());
     }
 
     @Transactional

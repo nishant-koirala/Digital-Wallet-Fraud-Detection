@@ -23,6 +23,8 @@ public final class ApiRoutes {
     // Fraud Flag Routes
     public static final String FRAUD_FLAG_BASE = BASE_API + "/fraud-flags";
     public static final String FRAUD_FLAG_PENDING = "/pending";
+    public static final String FRAUD_FLAG_REVIEWED = "/reviewed";
+    public static final String FRAUD_FLAG_REVIEWED_SUMMARY = "/reviewed/summary";
     public static final String FRAUD_FLAG_APPROVE = "/{transactionId}/approve";
     public static final String FRAUD_FLAG_REJECT = "/{transactionId}/reject";
 
