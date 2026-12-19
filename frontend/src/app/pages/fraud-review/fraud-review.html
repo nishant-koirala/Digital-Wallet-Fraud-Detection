@@ -1,81 +1,134 @@
-<div class="admin-container">
-  <div class="header" style="margin-bottom: 2rem;">
-    <div style="display: flex; align-items: center; gap: 0.75rem;">
-      <lucide-icon [img]="ShieldAlert" style="color: var(--color-signal-red); width: 2rem; height: 2rem;"></lucide-icon>
-      <h2 style="margin: 0; font-size: 1.75rem;">Fraud Resolution Center</h2>
+<div class="admin-container fraud-review-page">
+  <header class="page-header">
+    <div class="title-row">
+      <lucide-icon [img]="ShieldAlert" class="page-icon"></lucide-icon>
+      <h1>Fraud Resolution Center</h1>
     </div>
-    <p class="text-slate" style="margin-top: 0.5rem;">Review and resolve transactions flagged by the fraud detection engine.</p>
-  </div>
-  
-  <div class="solid-card" style="padding: 1.5rem;">
-    <div class="filter-bar" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-      <div style="display: flex; align-items: center; gap: 1rem;">
-        <span class="text-slate text-medium">Filter by Rule:</span>
-        <select [ngModel]="filterRule()" (ngModelChange)="filterRule.set($event)" class="form-control" style="width: 250px;">
-          <option value="ALL">All Triggers</option>
-          <option value="VELOCITY">Velocity Anomalies</option>
-          <option value="AMOUNT_THRESHOLD">High Amount Threshold</option>
-          <option value="GEO_MISMATCH">Impossible Travel (Geo)</option>
-          <option value="LOCATION_ANOMALY">Location Anomaly</option>
-        </select>
+    <p>Review and resolve transactions held by the fraud detection engine.</p>
+  </header>
+
+  <section class="solid-card review-card">
+    <div class="filter-bar">
+      <label for="rule-filter">Filter by rule</label>
+      <select id="rule-filter" class="form-control rule-select"
+              [ngModel]="filterRule()" (ngModelChange)="filterRule.set($event)">
+        <option value="ALL">All triggers</option>
+        @for (code of ruleOptions; track code) {
+          <option [value]="code">{{ ruleLabel(code) }}</option>
+        }
+      </select>
+    </div>
+
+    @if (loading()) {
+      <div class="skeleton-list" aria-label="Loading flagged transactions">
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
+        <div class="skeleton-row"></div>
       </div>
-    </div>
-    
-    <div class="table-container" style="overflow-x: auto;">
-      <table class="table" style="width: 100%; border-collapse: collapse;">
-        <thead>
-          <tr style="border-bottom: 2px solid var(--color-border); text-align: left;">
-            <th style="padding: 1rem; color: #64748b;">Txn ID</th>
-            <th style="padding: 1rem; color: #64748b;">Wallet</th>
-            <th style="padding: 1rem; color: #64748b;">Triggered Rule</th>
-            <th style="padding: 1rem; color: #64748b; text-align: right;">Amount</th>
-            <th style="padding: 1rem; color: #64748b; text-align: right;">Decision</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of filteredItems(); track item.id) {
-            <tr style="border-bottom: 1px solid var(--color-border); transition: background 0.2s;">
-              <td style="padding: 1rem;" class="monospace">{{ item.id | slice:0:8 }}...</td>
-              <td style="padding: 1rem;" class="text-medium">{{ item.userId }}</td>
-              <td style="padding: 1rem;">
-                <span class="chip" style="background: rgba(239, 68, 68, 0.1); color: var(--color-signal-red); border-color: rgba(239, 68, 68, 0.2);">
-                  <lucide-icon [img]="AlertTriangle" style="width: 14px; height: 14px; margin-right: 4px; vertical-align: text-bottom;"></lucide-icon>
-                  {{ item.rule }}
-                </span>
-              </td>
-              <td style="padding: 1rem; text-align: right; font-weight: 600;">Rs. {{ item.amount | number:'1.2-2' }}</td>
-              <td style="padding: 1rem; text-align: right;">
-                <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
-                  <button class="btn btn-success btn-sm" (click)="approve(item)" title="Allow Transaction">
-                    <lucide-icon [img]="Check" style="width: 1rem; height: 1rem; margin-right: 0.25rem;"></lucide-icon> Allow
-                  </button>
-                  <button class="btn btn-danger btn-sm" (click)="reject(item)" title="Block Transaction">
-                    <lucide-icon [img]="X" style="width: 1rem; height: 1rem; margin-right: 0.25rem;"></lucide-icon> Block
-                  </button>
-                </div>
-              </td>
-            </tr>
-          }
-          @empty {
+    } @else if (loadError()) {
+      <div class="load-error">
+        <p>Could not load flagged transactions.</p>
+        <button class="btn btn-outline" (click)="loadPending()">Try again</button>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table class="review-table">
+          <thead>
             <tr>
-              <td colspan="5" class="text-center text-slate" style="padding: 4rem 0;">
-                <lucide-icon [img]="ShieldAlert" style="width: 3rem; height: 3rem; color: var(--color-border); margin-bottom: 1rem; display: block; margin-left: auto; margin-right: auto;"></lucide-icon>
-                <div style="font-size: 1.1rem; color: var(--color-text-muted);">No pending fraud reviews. Systems are secure.</div>
-              </td>
+              <th class="hide-sm">Txn ID</th>
+              <th>Wallet</th>
+              <th>Why it was held</th>
+              <th>Risk</th>
+              <th class="hide-sm">Flagged</th>
+              <th>Amount</th>
+              <th><span class="visually-hidden">Action</span></th>
             </tr>
-          }
-        </tbody>
-      </table>
-    </div>
-  
-    @if (totalPages() > 1) {
-    <div class="pagination" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; border-top: 1px solid var(--color-border); padding-top: 1.5rem;">
-      <span class="text-slate">Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
-      <div style="display: flex; gap: 0.5rem;">
-        <button class="btn btn-outline" [disabled]="currentPage() === 0" (click)="prevPage()">Previous</button>
-        <button class="btn btn-outline" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">Next</button>
+          </thead>
+          <tbody>
+            @for (item of filteredItems(); track item.id) {
+              <tr>
+                <td class="hide-sm monospace">{{ item.id | slice:0:8 }}</td>
+                <td class="wallet-cell" [attr.title]="item.walletId">{{ shortWallet(item.walletId) }}</td>
+                <td class="rules-cell">
+                  @for (rule of item.rules; track rule) {
+                    <span class="rule-chip" [title]="ruleExplain(rule)">{{ ruleLabel(rule) }}</span>
+                  }
+                </td>
+                <td><span [class]="'risk-badge ' + riskLevel(item.riskScore)">{{ item.riskScore }}</span></td>
+                <td class="hide-sm" [attr.title]="item.flaggedAt">{{ timeAgo(item.flaggedAt) }}</td>
+                <td class="amount-cell">Rs. {{ item.amount | number:'1.2-2' }}</td>
+                <td class="action-cell">
+                  <button class="btn btn-primary btn-sm" (click)="openReview(item)">Review</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="empty-state">
+                  <lucide-icon [img]="ShieldAlert" class="empty-icon"></lucide-icon>
+                  <p>No pending fraud reviews. Systems are secure.</p>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
       </div>
-    </div>
+
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <span>Page {{ currentPage() + 1 }} of {{ totalPages() }}</span>
+          <div class="pagination-actions">
+            <button class="btn btn-outline" [disabled]="currentPage() === 0" (click)="prevPage()">Previous</button>
+            <button class="btn btn-outline" [disabled]="currentPage() >= totalPages() - 1" (click)="nextPage()">Next</button>
+          </div>
+        </div>
+      }
     }
-  </div>
+  </section>
 </div>
+
+@if (selected(); as item) {
+  <app-modal title="Review held transaction" (close)="closeReview()">
+    <div class="review-modal-content">
+      <div class="modal-amount">Rs. {{ item.amount | number:'1.2-2' }}</div>
+
+      <div class="modal-summary">
+        <div>
+          <span class="summary-label">Wallet</span>
+          <span class="summary-value monospace">{{ item.walletId || 'Unknown' }}</span>
+        </div>
+        <div>
+          <span class="summary-label">Flagged</span>
+          <span class="summary-value" [attr.title]="item.flaggedAt">{{ timeAgo(item.flaggedAt) }}</span>
+        </div>
+        <div>
+          <span class="summary-label">Risk score</span>
+          <span [class]="'risk-badge ' + riskLevel(item.riskScore)">{{ item.riskScore }}</span>
+        </div>
+      </div>
+
+      <section class="why-section">
+        <h2>Why this was held</h2>
+        @for (rule of item.rules; track rule) {
+          <div class="rule-explanation">
+            <strong>{{ ruleLabel(rule) }}</strong>
+            <p>{{ ruleExplain(rule) }}</p>
+          </div>
+        }
+      </section>
+
+      <div class="note-field">
+        <label for="review-note">Review note</label>
+        <textarea id="review-note" class="form-control" [ngModel]="note()"
+                  (ngModelChange)="note.set($event)" maxlength="500"
+                  placeholder="Add a note (optional), for example: called the customer, confirmed it was them"></textarea>
+      </div>
+
+      <div class="decision-actions">
+        <button class="btn btn-success" (click)="decide('approve')" [disabled]="submitting()">Allow transfer</button>
+        <button class="btn btn-danger" (click)="decide('reject')" [disabled]="submitting()">Block transfer</button>
+      </div>
+      <p class="hold-note">Allow releases the money to the receiver. Block cancels the transfer.</p>
+    </div>
+  </app-modal>
+}

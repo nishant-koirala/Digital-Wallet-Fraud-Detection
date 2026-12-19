@@ -1,113 +1,340 @@
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.fraud-review-page {
+  padding: 2rem;
+}
+
+.page-header {
   margin-bottom: 2rem;
-  
-  h2 {
-    font-size: 1.25rem;
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
   }
-  
-  .back-link {
-    text-decoration: none;
-    font-size: 0.875rem;
-    &:hover {
-      text-decoration: underline;
-    }
+
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
   }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--color-text-muted);
+  }
+
+  .page-icon {
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-signal-red);
+  }
+}
+
+.review-card {
+  padding: 1.5rem;
 }
 
 .filter-bar {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 2rem;
-  
-  .rule-select {
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--color-slate);
-    border-radius: var(--border-radius);
-    background: transparent;
-    font-family: var(--font-family-sans);
-    color: var(--color-ink);
-    
-    &:focus {
-      outline: none;
-      border-color: var(--color-ink);
-    }
+  margin-bottom: 1.5rem;
+
+  label {
+    color: var(--color-text-muted);
+    font-weight: 500;
   }
+
+  .rule-select {
+    width: 250px;
+    max-width: 100%;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
 }
 
 .review-table {
   width: 100%;
+  min-width: 720px;
   border-collapse: collapse;
-  
-  th, td {
-    padding: 1rem 0;
-    border-bottom: 1px solid var(--color-bg);
+
+  th,
+  td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
     vertical-align: middle;
   }
-  
+
   th {
-    font-weight: 500;
-    font-size: 0.875rem;
-    text-align: left;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
   }
-  
-  .meta {
-    font-size: 0.75rem;
-  }
-  
-  .amount-col {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  
-  .action-col {
-    text-align: right;
-    
-    .btn {
-      padding: 0.5rem 1rem;
-      font-size: 0.875rem;
-      margin-left: 0.5rem;
+
+  tbody tr {
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: var(--color-surface-hover);
     }
   }
-  
-  .empty-state {
-    text-align: center;
-    padding: 3rem 0;
+
+  .wallet-cell {
+    font-weight: 500;
+  }
+
+  .amount-cell {
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .action-cell {
+    text-align: right;
   }
 }
 
-.pagination-controls {
+.rule-chip {
+  display: inline-block;
+  margin-right: 0.25rem;
+  margin-bottom: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--color-signal-red);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.risk-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &.high {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--color-signal-red);
+  }
+
+  &.medium {
+    background: rgba(245, 158, 11, 0.12);
+    color: var(--color-warning);
+  }
+
+  &.low {
+    background: rgba(16, 185, 129, 0.12);
+    color: var(--color-confirm-green);
+  }
+}
+
+.skeleton-list {
+  padding: 0.25rem 0;
+}
+
+.skeleton-row {
+  height: 3rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--color-bg-base) 25%, var(--color-surface-hover) 37%, var(--color-bg-base) 63%);
+  background-size: 400% 100%;
+  animation: frShimmer 1.4s ease infinite;
+}
+
+@keyframes frShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: 0 0; }
+}
+
+.load-error,
+.empty-state {
+  padding: 3rem 1rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.load-error p {
+  margin: 0 0 1rem;
+}
+
+.empty-state {
+  .empty-icon {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+    color: var(--color-border);
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.pagination {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-bg);
-  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
 
-  .page-info {
-    font-size: 0.875rem;
+.pagination-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.review-modal-content {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.modal-amount {
+  color: var(--color-text-main);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-summary {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+
+  > div {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .summary-label {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .summary-value {
+    color: var(--color-text-main);
+    overflow-wrap: anywhere;
   }
 }
 
-/* Toast */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  left: 2rem;
-  background: var(--color-ink);
-  color: var(--color-surface);
-  padding: 1rem 1.5rem;
-  border-radius: var(--border-radius);
-  font-family: var(--font-family-sans);
-  font-size: 0.875rem;
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 1000;
+.why-section {
+  h2 {
+    margin: 0 0 0.75rem;
+    color: var(--color-text-main);
+    font-size: 1rem;
+  }
 }
 
-@keyframes slideUp {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.rule-explanation {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  strong {
+    color: var(--color-text-main);
+  }
+
+  p {
+    margin: 0.25rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+}
+
+.note-field {
+  display: grid;
+  gap: 0.5rem;
+
+  label {
+    color: var(--color-text-main);
+    font-weight: 500;
+  }
+
+  textarea {
+    min-height: 6rem;
+    resize: vertical;
+  }
+}
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.hold-note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+button:has(lucide-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .fraud-review-page {
+    padding: 1rem;
+  }
+
+  .review-card {
+    padding: 1rem;
+  }
+
+  .page-header h1 {
+    font-size: 1.4rem;
+  }
+
+  .filter-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-bar .rule-select {
+    width: 100%;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagination-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
 }

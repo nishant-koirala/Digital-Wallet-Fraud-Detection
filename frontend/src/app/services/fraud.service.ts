@@ -2,6 +2,16 @@ import { environment } from '../../environments/environment';
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
+export interface FraudFlagDto {
+  transactionId: string;
+  ruleTriggered: string;
+  riskScore: number;
+  transactionStatus: string;
+  amount: number;
+  flaggedAt: string;
+  walletId: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -10,15 +20,15 @@ export class FraudService {
   private baseUrl = environment.apiUrl + '/fraud-flags';
 
   getPendingFlags(page: number = 0, size: number = 10) {
-    return this.http.get<any>(`${this.baseUrl}/pending?page=${page}&size=${size}`);
+    return this.http.get<{ content: FraudFlagDto[]; totalPages: number }>(`${this.baseUrl}/pending?page=${page}&size=${size}`);
   }
 
-  approve(transactionId: string, adminUserId: string = 'admin_123') {
-    return this.http.post<any>(`${this.baseUrl}/${transactionId}/approve`, { adminUserId });
+  approve(transactionId: string, note?: string) {
+    return this.http.post<any>(`${this.baseUrl}/${transactionId}/approve`, { note: note || null });
   }
 
-  reject(transactionId: string, adminUserId: string = 'admin_123') {
-    return this.http.post<any>(`${this.baseUrl}/${transactionId}/reject`, { adminUserId });
+  reject(transactionId: string, note?: string) {
+    return this.http.post<any>(`${this.baseUrl}/${transactionId}/reject`, { note: note || null });
   }
 }
 
