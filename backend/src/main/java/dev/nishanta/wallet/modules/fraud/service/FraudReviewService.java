@@ -60,6 +60,7 @@ public class FraudReviewService {
         this.messagingTemplate = messagingTemplate;
     }
 
+    @Transactional(readOnly = true)
     public org.springframework.data.domain.Page<FraudFlagResponse> listPending(org.springframework.data.domain.Pageable pageable) {
         return fraudFlagRepository.findByReviewed(false, pageable)
                 .map(this::toResponse);
@@ -135,6 +136,7 @@ public class FraudReviewService {
     }
 
     private FraudFlagResponse toResponse(FraudFlag flag) {
+        User customer = flag.getTransaction().getFromWallet().getUser();
         return new FraudFlagResponse(
                 flag.getTransaction().getId(),
                 flag.getRuleTriggered(),
@@ -142,7 +144,10 @@ public class FraudReviewService {
                 flag.getTransaction().getStatus().name(),
                 flag.getTransaction().getAmount(),
                 flag.getCreatedAt(),
-                flag.getTransaction().getFromWallet().getId()
+                flag.getTransaction().getFromWallet().getId(),
+                customer == null ? null : customer.getName(),
+                customer == null ? null : customer.getEmail(),
+                customer == null ? null : customer.getPhoneNumber()
         );
     }
 
