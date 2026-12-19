@@ -32,6 +32,26 @@
   
   /* Shadows */
   --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  /* Aliases for names used across the app */
+  --danger: var(--color-signal-red);
+  --success: var(--color-confirm-green);
+  --primary: var(--color-primary);
+  --text-main: var(--color-text-main);
+  --text-secondary: var(--color-text-muted);
+  --text-slate: var(--color-text-muted);
+  --color-slate: var(--color-text-muted);
+  --color-ink: var(--color-text-main);
+  --surface: var(--color-surface);
+  --surface-hover: var(--color-surface-hover);
+  --bg-hover: var(--color-surface-hover);
+  --color-bg: var(--color-bg-base);
+  --color-bg-alt: var(--color-bg-base);
+  --border-radius: var(--border-radius-md);
+  --border-light: var(--color-border);
+  --border-color: var(--color-border);
+  --shadow-glass: var(--shadow-card);
+  --font-family: var(--font-family-sans);
 }
 
 /* Resets & Globals */
@@ -288,4 +308,12 @@ h1, h2, h3, h4, h5, h6 {
 }
 .input-warning:focus {
   box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+/* Admin Container for full width pages */
+.admin-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
 }
