@@ -46,11 +46,8 @@ public class FraudDetectionService {
         java.util.List<String> minorRules = new java.util.ArrayList<>();
 
         // Evaluate every rule before deciding whether the transaction can proceed.
-        List<FraudSeverityResult> syncResults = fraudRules.stream()
-                .map(rule -> new FraudSeverityResult(rule.ruleName(), rule.evaluate(transaction, config)))
-                .toList();
-
-        for (FraudSeverityResult res : syncResults) {
+        for (FraudRule rule : fraudRules) {
+            FraudSeverityResult res = new FraudSeverityResult(rule.ruleName(), rule.evaluate(transaction, config));
             if (res.severity() == FraudSeverity.MAJOR) {
                 isMajor = true;
                 majorRules.add(res.ruleName());
@@ -62,6 +59,12 @@ public class FraudDetectionService {
 
         if (isMajor) {
             fraudFlagRepository.save(new FraudFlag(transaction, String.join(",", majorRules), 100));
+            transaction.markFlagged();
+            transactionRepository.save(transaction);
+            return FraudDetectionResult.FLAGGED;
+        } else if (minorRules.stream().distinct().count() >= 2) {
+            fraudFlagRepository.save(new FraudFlag(transaction,
+                    String.join(",", minorRules.stream().distinct().toList()), 100));
             transaction.markFlagged();
             transactionRepository.save(transaction);
             return FraudDetectionResult.FLAGGED;

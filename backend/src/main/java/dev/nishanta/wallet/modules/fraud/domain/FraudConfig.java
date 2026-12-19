@@ -22,11 +22,13 @@ public class FraudConfig {
     private int velocityLookbackWindows;
     private int velocityColdStartMax;
     private double velocityMultiplier;
+    private int majorMultiplierOffset;
 
     public FraudConfig() {}
 
     public FraudConfig(BigDecimal coldStartThreshold, int minHistoryForBaseline, BigDecimal averageMultiplier, double maxGeoDistanceKm,
-                       int velocityWindowMinutes, int velocityLookbackWindows, int velocityColdStartMax, double velocityMultiplier) {
+                       int velocityWindowMinutes, int velocityLookbackWindows, int velocityColdStartMax, double velocityMultiplier,
+                       int majorMultiplierOffset) {
         this.coldStartThreshold = coldStartThreshold;
         this.minHistoryForBaseline = minHistoryForBaseline;
         this.averageMultiplier = averageMultiplier;
@@ -35,6 +37,7 @@ public class FraudConfig {
         this.velocityLookbackWindows = velocityLookbackWindows;
         this.velocityColdStartMax = velocityColdStartMax;
         this.velocityMultiplier = velocityMultiplier;
+        this.majorMultiplierOffset = majorMultiplierOffset;
     }
 
     public static FraudConfig createDefault() {
@@ -46,7 +49,8 @@ public class FraudConfig {
                 10, // velocityWindowMinutes
                 6, // velocityLookbackWindows
                 5, // velocityColdStartMax
-                3.0 // velocityMultiplier
+                3.0, // velocityMultiplier
+                2 // majorMultiplierOffset
         );
     }
 
@@ -116,5 +120,13 @@ public class FraudConfig {
 
     public void setVelocityMultiplier(double velocityMultiplier) {
         this.velocityMultiplier = velocityMultiplier;
+    }
+
+    public int getMajorMultiplierOffset() {
+        return majorMultiplierOffset;
+    }
+
+    public void setMajorMultiplierOffset(int majorMultiplierOffset) {
+        this.majorMultiplierOffset = majorMultiplierOffset;
     }
 }

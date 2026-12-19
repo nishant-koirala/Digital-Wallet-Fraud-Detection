@@ -45,7 +45,8 @@ public class AmountThresholdRule implements FraudRule {
         }
 
         BigDecimal minorThreshold = average.multiply(config.getAverageMultiplier());
-        BigDecimal majorThreshold = average.multiply(config.getAverageMultiplier().add(new BigDecimal("2")));
+        BigDecimal majorThreshold = average.multiply(config.getAverageMultiplier()
+                .add(BigDecimal.valueOf(config.getMajorMultiplierOffset())));
 
         if (transaction.getAmount().compareTo(majorThreshold) > 0) {
             return FraudSeverity.MAJOR;

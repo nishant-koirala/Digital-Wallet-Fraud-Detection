@@ -35,6 +35,7 @@ public class FraudConfigController {
         config.setVelocityLookbackWindows(request.velocityLookbackWindows());
         config.setVelocityColdStartMax(request.velocityColdStartMax());
         config.setVelocityMultiplier(request.velocityMultiplier());
+        config.setMajorMultiplierOffset(request.majorMultiplierOffset());
         return fraudConfigRepository.save(config);
     }
 }

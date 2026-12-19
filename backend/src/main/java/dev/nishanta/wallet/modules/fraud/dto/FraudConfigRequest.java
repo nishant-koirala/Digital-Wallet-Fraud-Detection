@@ -11,5 +11,6 @@ public record FraudConfigRequest(
         @NotNull Integer velocityWindowMinutes,
         @NotNull Integer velocityLookbackWindows,
         @NotNull Integer velocityColdStartMax,
-        @NotNull Double velocityMultiplier
+        @NotNull Double velocityMultiplier,
+        @NotNull Integer majorMultiplierOffset
 ) {}

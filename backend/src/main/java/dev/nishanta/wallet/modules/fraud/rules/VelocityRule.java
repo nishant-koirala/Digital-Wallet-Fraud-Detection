@@ -48,7 +48,8 @@ public class VelocityRule implements FraudRule {
 
         double averagePerWindow = (double) historicalTotal / config.getVelocityLookbackWindows();
         double minorThreshold = averagePerWindow * config.getVelocityMultiplier();
-        double majorThreshold = averagePerWindow * (config.getVelocityMultiplier() + 2.0);
+        double majorThreshold = averagePerWindow
+                * (config.getVelocityMultiplier() + config.getMajorMultiplierOffset());
 
         if (currentWindowCount > majorThreshold) {
             return FraudSeverity.MAJOR;
