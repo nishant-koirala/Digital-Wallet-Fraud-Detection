@@ -36,6 +36,7 @@ public class FraudFlag {
 
     private LocalDateTime createdAt;
     private LocalDateTime reviewedAt;
+    private String reviewNote;
 
     protected FraudFlag() {
     }
@@ -58,10 +59,12 @@ public class FraudFlag {
     public User getReviewedBy() { return reviewedBy; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getReviewedAt() { return reviewedAt; }
+    public String getReviewNote() { return reviewNote; }
 
-    public void review(User admin, ReviewDecision decision) {
+    public void review(User admin, ReviewDecision decision, String note) {
         this.reviewedBy = admin;
         this.reviewDecision = decision;
+        this.reviewNote = note;
         this.reviewed = true;
         this.reviewedAt = LocalDateTime.now();
     }

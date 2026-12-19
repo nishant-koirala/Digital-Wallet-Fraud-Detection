@@ -4,7 +4,9 @@ import dev.nishanta.wallet.modules.fraud.dto.FraudFlagResponse;
 import dev.nishanta.wallet.modules.fraud.dto.ReviewRequest;
 import dev.nishanta.wallet.modules.fraud.dto.ReviewResponse;
 import dev.nishanta.wallet.modules.fraud.service.FraudReviewService;
+import jakarta.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,12 +37,18 @@ public class FraudFlagController {
     }
 
     @PostMapping(ApiRoutes.FRAUD_FLAG_APPROVE)
-    public ReviewResponse approve(@PathVariable UUID transactionId, @RequestBody ReviewRequest request) {
-        return fraudReviewService.approve(transactionId, request.adminUserId());
+    public ReviewResponse approve(@PathVariable UUID transactionId,
+                                  @Valid @RequestBody(required = false) ReviewRequest request,
+                                  Authentication authentication) {
+        String note = request == null ? null : request.note();
+        return fraudReviewService.approve(transactionId, authentication.getName(), note);
     }
 
     @PostMapping(ApiRoutes.FRAUD_FLAG_REJECT)
-    public ReviewResponse reject(@PathVariable UUID transactionId, @RequestBody ReviewRequest request) {
-        return fraudReviewService.reject(transactionId, request.adminUserId());
+    public ReviewResponse reject(@PathVariable UUID transactionId,
+                                 @Valid @RequestBody(required = false) ReviewRequest request,
+                                 Authentication authentication) {
+        String note = request == null ? null : request.note();
+        return fraudReviewService.reject(transactionId, authentication.getName(), note);
     }
 }

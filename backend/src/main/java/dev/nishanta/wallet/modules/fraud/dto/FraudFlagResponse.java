@@ -9,6 +9,7 @@ public record FraudFlagResponse(
         int riskScore,
         String transactionStatus,
         java.math.BigDecimal amount,
-        LocalDateTime flaggedAt
+        LocalDateTime flaggedAt,
+        UUID walletId
 ) {
 }

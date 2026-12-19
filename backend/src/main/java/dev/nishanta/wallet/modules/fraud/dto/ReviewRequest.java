@@ -1,8 +1,5 @@
 package dev.nishanta.wallet.modules.fraud.dto;
 
-import java.util.UUID;
+import jakarta.validation.constraints.Size;
 
-public record ReviewRequest(
-        UUID adminUserId
-) {
-}
+public record ReviewRequest(@Size(max = 500) String note) {}

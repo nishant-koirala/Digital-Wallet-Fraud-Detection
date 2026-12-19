@@ -66,7 +66,7 @@ public class FraudReviewService {
     }
 
     @Transactional
-    public ReviewResponse approve(UUID transactionId, UUID adminUserId) {
+    public ReviewResponse approve(UUID transactionId, String adminEmail, String note) {
         FraudFlag flag = fraudFlagRepository.findByTransactionId(transactionId)
                 .orElseThrow(() -> new NotFoundException("No fraud flag for transaction: " + transactionId));
 
@@ -74,8 +74,8 @@ public class FraudReviewService {
             throw new FlagAlreadyReviewedException("This flag has already been reviewed");
         }
 
-        User admin = userRepository.findById(adminUserId)
-                .orElseThrow(() -> new NotFoundException("Admin user not found: " + adminUserId));
+        User admin = userRepository.findByEmail(adminEmail)
+                .orElseThrow(() -> new NotFoundException("Admin user not found: " + adminEmail));
 
         Transaction transaction = flag.getTransaction();
 
@@ -95,7 +95,7 @@ public class FraudReviewService {
 
         ledgerPostingService.postAndComplete(transaction, fromWallet, toWallet);
 
-        flag.review(admin, ReviewDecision.APPROVED);
+        flag.review(admin, ReviewDecision.APPROVED, note);
         fraudFlagRepository.save(flag);
 
         auditService.logAction("TRANSACTION", transaction.getId(), "APPROVE_FRAUD", admin.getEmail(), "PENDING", "COMPLETED");
@@ -107,7 +107,7 @@ public class FraudReviewService {
     }
 
     @Transactional
-    public ReviewResponse reject(UUID transactionId, UUID adminUserId) {
+    public ReviewResponse reject(UUID transactionId, String adminEmail, String note) {
         FraudFlag flag = fraudFlagRepository.findByTransactionId(transactionId)
                 .orElseThrow(() -> new NotFoundException("No fraud flag for transaction: " + transactionId));
 
@@ -115,14 +115,14 @@ public class FraudReviewService {
             throw new FlagAlreadyReviewedException("This flag has already been reviewed");
         }
 
-        User admin = userRepository.findById(adminUserId)
-                .orElseThrow(() -> new NotFoundException("Admin user not found: " + adminUserId));
+        User admin = userRepository.findByEmail(adminEmail)
+                .orElseThrow(() -> new NotFoundException("Admin user not found: " + adminEmail));
 
         Transaction transaction = flag.getTransaction();
         transaction.markFailed();
         transactionRepository.save(transaction);
 
-        flag.review(admin, ReviewDecision.REJECTED);
+        flag.review(admin, ReviewDecision.REJECTED, note);
         fraudFlagRepository.save(flag);
 
         auditService.logAction("TRANSACTION", transaction.getId(), "REJECT_FRAUD", admin.getEmail(), "PENDING", "FAILED");
@@ -141,7 +141,8 @@ public class FraudReviewService {
                 flag.getRiskScore(),
                 flag.getTransaction().getStatus().name(),
                 flag.getTransaction().getAmount(),
-                flag.getCreatedAt()
+                flag.getCreatedAt(),
+                flag.getTransaction().getFromWallet().getId()
         );
     }
 
