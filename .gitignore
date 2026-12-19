@@ -23,5 +23,8 @@ Thumbs.db
 # Logs
 *.log
 
+# Local Postman test collections
+/tests/postman/
+
 # Claude Code (project settings / memory — not source code)
 .claude/

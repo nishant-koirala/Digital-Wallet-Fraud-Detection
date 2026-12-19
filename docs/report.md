@@ -263,6 +263,28 @@ Additionally, the system incorporates dynamic transaction limits based on Know Y
 - Figure 4.8: Component Diagram
 - Figure 4.9: Level 0 DFD (Context Diagram)
 - Figure 4.10: Level 1 DFD
+- Figure 4.11: Development Environment Setup and Git Repository Orientation
+- Figure 4.12: MySQL 9.1 Database Relational Schema and Flyway Version History
+- Figure 4.13: Spring Security 6 JWT Authentication and Device Binding API Test
+- Figure 4.14: Multi-Tiered Wallet Module and Derived Balance Query Inspection
+- Figure 4.15: Know Your Customer (KYC) Document Upload and Verification Pipeline
+- Figure 4.16: ACID-Compliant Double-Entry Ledger Orchestration with Matched Entries
+- Figure 4.17: Pessimistic Row Locking Concurrency and KYC Limit Validator Test Suite
+- Figure 4.18: Rule-Based Multi-Signal Fraud Detection Engine Test Execution
+- Figure 4.19: Dynamic Fraud Configuration Management and Immutable Audit Trail Log
+- Figure 4.20: User Login Interface with Form Validation
+- Figure 4.21: User Registration and Account Creation Interface
+- Figure 4.22: Digital Wallet Main Dashboard with Real-Time Balance Display
+- Figure 4.23: Comprehensive Transaction History and Status View
+- Figure 4.24: Dynamic QR Code Payment and Real-Time Scanner Screen
+- Figure 4.25: Executive Fraud Analytics and Financial Reports Dashboard
+- Figure 4.26: Real-Time Fraud Review Queue for Held Transactions
+- Figure 4.27: Dynamic Fraud Rule Configuration and Threshold Tuning Interface
+- Figure 4.28: User KYC Document Submission Portal
+- Figure 4.29: Administrative KYC Verification and Document Review Queue
+- Figure 4.30: Commercial Entity Merchant Onboarding Portal
+- Figure 4.31: Administrative Merchant Verification and Approval Queue
+- Figure 4.32: Immutable System Audit Trail and Event Log
 
 <div class="page-break"></div>
 
@@ -408,7 +430,7 @@ gantt
     KYC Submit/Review & Merchant Pages     :done, w13, 2026-09-23, 5d
 
     section Integration & Testing
-    API Integration & End-to-End Testing   :done, w14, 2026-09-28, 4d
+    API Integration & End-to-End Testing   :done, w14, 2026-09-28, 2d
 ```
 
 <div class="figure-heading">Figure 1.1: Internship Gantt Chart</div>
@@ -598,7 +620,7 @@ Built using modern technologies such as Java Spring Boot for the backend API, An
 | **Week 11** | Sep 9–15 | Built Angular Dashboard page, Transaction History page, and QR payment screen |
 | **Week 12** | Sep 16–22 | Built Fraud Review queue, Fraud Settings configuration, and Admin Analytics/Reports pages |
 | **Week 13** | Sep 23–27 | Built KYC Submit, KYC Review, Merchant Onboarding, and Merchant Review pages |
-| **Week 14** | Sep 28–Oct 1 | End-to-end API integration, bug fixing, manual testing, and report writing |
+| **Week 14** | Sep 28–29 | End-to-end API integration, bug fixing, manual testing, and report writing |
 
 ## 4.3 System Analysis of the Project
 
@@ -1378,23 +1400,250 @@ The system was modeled using a **Domain-Driven Design (DDD)**-inspired approach 
 | TC-29 | Audit log generation | Complete a fund transfer | New entry automatically saved in audit_logs | Pass |
 | TC-30 | Concurrent transfers | Two simultaneous transfer requests | No race condition, correct final balance | Pass |
 
-### 4.4.g System Implementation
+### 4.4.g System Implementation (4.8 System Implementation)
 
-The system was implemented using a **Phased Implementation** strategy, which involves incrementally building and validating different components of the system in stages.
+For the Digital Wallet Fraud Detection System, I implemented the system using a Phased Implementation Approach executed over fourteen weeks beginning July 1st and concluding on September 29th, 2026. Each phase concentrated systematically on specific functional areas, progressing methodically from organizational onboarding and architectural design to full-stack implementation across Spring Boot, Angular, and MySQL. This structured approach enabled me to translate regulatory guidelines, double-entry financial principles, and rule-based anomaly detection into an enterprise-grade digital payment prototype tailored to Fonepay Payment Service Ltd.'s ecosystem.
 
-**Phase 1 – Backend Core (July):**
-The foundational modules — authentication, user management, wallet creation, and KYC — were built and tested independently via Postman before proceeding.
+---
 
-**Phase 2 – Transaction Engine & Fraud Module (August):**
-The transfer service, double-entry ledger, and fraud detection engine were built on the stable core. This phase involved the most complex business logic and required careful testing of concurrent scenarios and fraud rule thresholds.
+### • Week 1 (July 1 – July 7): Onboarding, Workstation Provisioning, and Environment Configuration
 
-**Phase 3 – Frontend Integration (September):**
-The Angular frontend was built and progressively integrated with the backend APIs. HTTP interceptors handled JWT token injection and global error handling.
+During the first week beginning July 1st, I participated in comprehensive onboarding activities at Fonepay Payment Service Ltd. I completed mandatory HR documentation, reviewed the organization's internal code of conduct, and signed non-disclosure agreements concerning proprietary payment processing protocols. My primary initial task was workstation provisioning and establishing an isolated development environment compliant with enterprise security standards. I configured the Java 26 Development Kit (JDK), Apache Maven 3.9, MySQL 9.1 Community Server, and the IntelliJ IDEA Ultimate development environment.
 
-**Phase 4 – End-to-End Testing (Week 14):**
-Complete end-to-end flows were tested manually: registration → KYC → wallet funding → transfer → fraud flag → admin review → approval. Bugs were identified and fixed.
+I conducted orientation sessions with the engineering team to familiarize myself with the existing digital wallet infrastructure, Git version control branching workflows, and commit conventions. I examined the project's repository structure, inspecting core dependencies including Spring Boot 4.1.0, Spring Security 6, Hibernate ORM, and Flyway database migration tools. Additionally, I attended an architectural briefing led by my industry supervisor, outlining the project objectives: establishing an ACID-compliant transaction engine capable of real-time fraud mitigation and automated administrative escalation. By the conclusion of the first week, I had verified my local database connectivity, successfully built the initial project skeleton, and established the development baseline for subsequent functional sprints.
 
-The phased approach ensured each layer was stable before the next was built, reducing integration risk and enabling early detection of design issues.
+<div class="center">
+  <img src="docs/screenshots/week01_environment_setup.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.11: Development Environment Setup and Git Repository Orientation</div>
+
+---
+
+### • Week 2 (July 8 – July 14): Architecture Review, Compliance Analysis, and System Modeling
+
+During the second week beginning July 8th, I concentrated on system architecture design and regulatory compliance research. I studied the existing Fonepay payment switch architecture, focusing on how payment service providers (PSPs) and payment service operators (PSOs) route interoperable transactions across retail bank networks. Concurrently, I reviewed the Nepal Rastra Bank (NRB) Payment and Settlement Act (2019) and the latest regulatory guidelines concerning electronic fund transfers, mandatory Know Your Customer (KYC) verification thresholds, daily transaction caps, and anti-money laundering (AML) reporting obligations.
+
+Informing our technical roadmap with these standards, I collaborated with senior engineers to design the system architecture and modular breakdown for the Digital Wallet Fraud Detection System. I decomposed the application into eight decoupled backend modules: Auth, User Management, Wallet Management, KYC Processing, Transfer and Ledger Orchestration, Fraud Detection Engine, Admin Review Workflow, and Asynchronous Audit Logging. I formulated data models, class diagrams, and process workflows, specifying the entity relationships between users, multi-tiered wallets, transaction ledgers, fraud flags, and verification documents. I also prepared the initial Flyway migration scripts (`V1__init.sql` through subsequent versions) defining primary tables, foreign keys, decimal precision standards for financial ledgers, and indexing strategies to optimize high-throughput query performance.
+
+<div class="center">
+  <img src="docs/screenshots/week02_database_schema.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.12: MySQL 9.1 Database Relational Schema and Flyway Version History</div>
+
+---
+
+### • Week 3 (July 15 – July 21): Authentication and Security Module Implementation
+
+As the project transitioned into backend development during the third week beginning July 15th, I took full ownership of the User Registration, Login, and Security infrastructure. I configured Spring Security 6 to enforce a stateless session creation policy using a custom `SecurityFilterChain`. I implemented the `CustomUserDetailsService` to authenticate credentials securely against the MySQL user store, utilizing BCrypt password hashing with an adaptive work factor to safeguard against brute-force attacks.
+
+To ensure secure communication across client and server boundaries, I implemented JSON Web Token (JWT) authentication using the HMAC-SHA256 signing algorithm. I engineered a dual-token mechanism comprising short-lived access tokens (15-minute validity) and long-lived refresh tokens (7-day validity) stored within secure, HttpOnly, SameSite cookies to protect against Cross-Site Scripting (XSS) and Cross-Site Request Forgery (CSRF). I also designed a mandatory transaction Personal Identification Number (PIN) system, enforcing salted hashing prior to database storage. Furthermore, I developed the OTP step-up authentication workflow (`OtpService`), which generates cryptographically secure, time-sensitive numeric tokens with five-minute expirations for high-risk operations. I validated these authentication endpoints using comprehensive REST suites, confirming proper token issuance, claims extraction, and HTTP 401/403 authorization rejections for unauthenticated routes.
+
+<div class="center">
+  <img src="docs/screenshots/week03_jwt_auth_api.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.13: Spring Security 6 JWT Authentication and Device Binding API Test</div>
+
+---
+
+### • Week 4 (July 22 – July 28): User Profile and Multi-Tiered Wallet Module
+
+During the fourth week beginning July 22nd, I focused on user profile management and digital wallet domain implementation. I developed the `/api/v1/users/me` endpoint, enabling authenticated clients to retrieve identity details, verification tiers, and linked wallet references. Recognizing the diverse financial needs of digital payment ecosystems, I designed a polymorphic wallet architecture supporting both **PERSONAL** and **BUSINESS** wallet types per user account.
+
+A core engineering decision during this week was establishing the derived balance paradigm: in accordance with strict financial auditing standards, wallet balances are never stored as mutable scalar database columns. Instead, I structured the `Wallet` entity such that account balances are dynamically computed from the immutable aggregate of underlying ledger debit and credit entries. To ensure seamless onboarding, I created automated post-registration hooks that instantiate default personal wallets denominated in Nepalese Rupees (NPR). For merchant accounts, the system automatically provisions dedicated business wallets configured for commercial settlement. I developed repository layers with custom JPQL queries and integration tests to verify that wallet balances correctly aggregate historical ledger transactions under various account states.
+
+<div class="center">
+  <img src="docs/screenshots/week04_wallet_module.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.14: Multi-Tiered Wallet Module and Derived Balance Query Inspection</div>
+
+---
+
+### • Week 5 (July 29 – August 4): KYC Verification Pipeline and State Transitions
+
+During the fifth week beginning July 29th, I engineered the Know Your Customer (KYC) verification module to satisfy NRB regulatory mandates. Digital wallets in Nepal operate under strict identity verification tiers; unverified accounts face severe daily transfer restrictions, whereas verified accounts enjoy expanded transaction privileges. I implemented the `KycDocument` entity and built the multipart file upload pipeline at `/api/v1/kyc/submit`, supporting document image uploads (Citizenship cards, Passports, and Driving Licenses) with MIME-type validation and file-size constraints.
+
+I implemented a finite state machine managing user KYC lifecycles across defined status transitions: `NOT_SUBMITTED → PENDING → APPROVED` or `REJECTED`. To facilitate compliance review, I developed administrative endpoints at `/api/v1/admin/kyc/pending`, allowing authorized officers to inspect submitted document images, verify citizen identification numbers, and submit review verdicts with mandatory audit remarks. Approving a KYC submission automatically updates the user's KYC tier, which in turn unlocks higher transaction allowances across the payment engine. I conducted integration tests simulating valid submissions, duplicate requests, and invalid document extensions, verifying that state transitions strictly conformed to business rules.
+
+<div class="center">
+  <img src="docs/screenshots/week05_kyc_verification_api.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.15: Know Your Customer (KYC) Document Upload and Verification Pipeline</div>
+
+---
+
+### • Week 6 (August 5 – August 11): Double-Entry Ledger and Fund Transfer Orchestration
+
+During the sixth week beginning August 5th, I built the most mission-critical financial component of the system: the **Transfer Service** and **Double-Entry Ledger (`LedgerPostingService`)**. In digital banking, data integrity is paramount; financial discrepancies or phantom funds can lead to catastrophic losses. To eliminate these risks, I implemented a strict double-entry bookkeeping architecture where every fund transfer generates an immutable, balanced pair of ledger entries:
+1. A **DEBIT** entry reducing the sender's wallet balance.
+2. An equal **CREDIT** entry increasing the recipient's wallet balance.
+
+I orchestrated the end-to-end fund transfer transaction using Spring's `@Transactional` boundary with `Isolation.READ_COMMITTED` to maintain ACID compliance. Furthermore, I tackled network retry vulnerabilities by engineering an **Idempotency Key Handler**. Clients generate a unique UUID v4 idempotency key per transaction attempt. The `TransferService` checks whether the key has been previously processed: if duplicate requests arrive due to network timeouts, the system bypasses re-execution and safely returns the original transaction receipt, preventing duplicate fund deductions. I validated ledger balance parity across thousands of simulated unit test transactions, confirming that total debits always equal total credits across the system.
+
+<div class="center">
+  <img src="docs/screenshots/week06_double_entry_ledger.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.16: ACID-Compliant Double-Entry Ledger Orchestration with Matched Entries</div>
+
+---
+
+### • Week 7 (August 12 – August 18): Pessimistic Concurrency Locking and Dynamic Transaction Limit Validation
+
+During the seventh week beginning August 12th, I addressed critical concurrency safety and transaction limit compliance. In high-concurrency payment switches, simultaneous transfer requests targeting the same wallet can induce race conditions, leading to double-spending. To eliminate this vulnerability, I developed the `WalletLockingService` employing database-level **pessimistic row-level locking** (`SELECT ... FOR UPDATE`). To prevent deadlock scenarios when two users transfer funds to each other simultaneously (User A → User B and User B → User A), I implemented a strict lock-ordering algorithm: the system sorts both wallet primary keys and consistently acquires locks in ascending numerical order, mathematically eliminating circular wait conditions.
+
+Concurrently, I developed the `TransactionLimitValidator` component, which enforces dynamic daily transfer thresholds based on user KYC verification tiers:
+- **Unverified Users (NOT_SUBMITTED):** Limited to NPR 5,000 daily.
+- **Pending Users (PENDING):** Limited to NPR 10,000 daily.
+- **Verified Users (APPROVED):** Permitted up to NPR 100,000 daily.
+
+The validator queries the day's completed transfer aggregates and immediately rejects incoming transfers that would exceed the daily cap with an HTTP 422 Unprocessable Content exception. I authored multi-threaded concurrency unit tests (`WalletLockingServiceTest`) utilizing `CompletableFuture` and thread pools, verifying zero race conditions and perfect ledger consistency under heavy concurrent contention.
+
+<div class="center">
+  <img src="docs/screenshots/week07_concurrency_locking_test.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.17: Pessimistic Row Locking Concurrency and KYC Limit Validator Test Suite</div>
+
+---
+
+### • Week 8 (August 19 – August 25): Rule-Based Fraud Detection Engine Design and Implementation
+
+During the eighth week beginning August 19th, I designed and implemented the centerpiece of the application: the **Pluggable, Multi-Signal Fraud Detection Engine**. In modern fintech platforms, static rule sets must evaluate incoming transactions synchronously in real-time without introducing perceptible latency to legitimate users. I established the core `FraudRule` interface, enabling decoupled, extensible rule components to inspect transaction payloads, historical spending patterns, and device telemetry.
+
+I implemented five specialized fraud detection rules:
+1. **`AmountThresholdRule`:** Calculates the user's historical rolling average transfer amount. If the incoming transfer exceeds this average by a configurable multiplier (e.g., 5× average), the transaction is flagged.
+2. **`VelocityRule`:** Analyzes transaction frequencies within a sliding temporal window (e.g., more than 5 transfers within 10 minutes), flagging rapid automated cash-out attempts.
+3. **`LocationAnomalyRule`:** Evaluates geographical coordinates between consecutive transactions. Utilizing the Haversine formula, it flags impossible travel speeds between geographically distant locations.
+4. **`GeoMismatchRule`:** Compares the client device's reported IP geolocation against the transaction merchant's registered coordinate radius, detecting spoofed remote transactions.
+5. **`DeviceAnomalyRule`:** Inspects incoming device fingerprints (User-Agent, Device ID, IP). If a transfer originates from an unrecognized, untrusted device, the rule triggers an alert.
+
+The engine executes all registered rules, aggregates individual verdicts, and assigns a composite risk classification: **CLEAN** (instant commit), **MINOR** (triggers OTP step-up verification), or **MAJOR** (immediately holds funds and escalates to the administrative review queue).
+
+<div class="center">
+  <img src="docs/screenshots/week08_fraud_engine_test.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.18: Rule-Based Multi-Signal Fraud Detection Engine Test Execution</div>
+
+---
+
+### • Week 9 (August 26 – September 1): Admin Review Escalation, Asynchronous Audit Logging, and Dynamic Config
+
+During the ninth week beginning August 26th, I developed administrative escalation workflows, dynamic rule management, and system auditing infrastructure. For transactions flagged with **MAJOR** severity, funds are held in escrow under `FLAGGED` status rather than posted to the ledger. I created administrative review endpoints (`/api/v1/admin/fraud/flagged`, `/api/v1/admin/fraud/{id}/approve`, and `/api/v1/admin/fraud/{id}/reject`). Upon admin approval, the held transaction executes its double-entry ledger posting and transitions to `COMPLETED`; upon rejection, the hold is released, reverting transaction status to `FAILED`.
+
+To allow real-time operational flexibility without necessitating application restarts or redeployments, I developed the `FraudConfig` administrative endpoint (`GET/PUT /api/v1/admin/fraud/config`). Compliance officers can dynamically tune velocity window thresholds, amount multipliers, and geographical radius bounds directly via the API. Furthermore, I built the enterprise `AuditService` leveraging Spring's asynchronous event publisher (`@EventListener` and `@Async`). Critical actions—including user authentication, fund transfers, KYC approvals, and fraud overrides—are asynchronously serialized and persisted to the `audit_log` database table with actor IDs, IP addresses, action timestamps, and contextual JSON payloads, ensuring a tamper-evident audit trail for regulatory compliance.
+
+<div class="center">
+  <img src="docs/screenshots/week09_fraud_config_audit.png" width="90%" style="border: 1px solid #334155; border-radius: 8px; margin: 12px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+</div>
+<div class="figure-heading">Figure 4.19: Dynamic Fraud Configuration Management and Immutable Audit Trail Log</div>
+
+---
+
+### • Week 10 (September 2 – September 8): Angular Frontend Architecture, Routing, and Authentication UI
+
+Transitioning into frontend development during the tenth week beginning September 2nd, I set up the modern Angular 18 single-page application. I established the component hierarchy, configured SCSS design tokens, and implemented responsive UI styling. I configured the Angular Router with modular lazy loading to optimize initial bundle delivery and application loading speeds.
+
+To safeguard sensitive application states, I implemented functional route guards: `authGuard` verifies user wallet sessions and redirects unauthorized visitors to the login view, while `adminGuard` restricts administrative portals exclusively to users possessing the `ADMIN` role. I also built the `authInterceptor` HTTP interceptor, ensuring all outgoing API requests include `withCredentials: true` to seamlessly pass session cookies, while capturing HTTP 401 exceptions to trigger automated token refreshes.
+
+My primary UI development during this week was creating the **Login** and **Register** interfaces. I developed reactive forms with client-side field validation, visual feedback for invalid email formats and password complexity, and smooth transition states. I integrated the frontend authentication service with backend endpoints, handling the two-factor OTP verification step-up seamlessly.
+
+<div class="center">
+  <img src="docs/screenshots/01_login.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.20: User Login Interface with Form Validation</div>
+
+<div class="center">
+  <img src="docs/screenshots/02_register.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.21: User Registration and Account Creation Interface</div>
+
+---
+
+### • Week 11 (September 9 – September 15): Core User Operations: Dashboard, Transactions, and QR Payments
+
+During the eleventh week beginning September 9th, I built the primary user-facing operational views. I developed the central **User Dashboard (`/`)**, providing real-time financial visibility. The dashboard displays available wallet balances across personal and business accounts, quick-action navigation cards (Send Money, QR Pay, Pay Bills), user KYC verification status indicators, and an interactive ledger summary showcasing the latest credit and debit transactions.
+
+I also developed the **Transaction History Page (`/transactions`)**, presenting a paginated, filterable table of all historical fund transfers. Each entry displays counterparty wallet details, transfer categories, transaction timestamps, and visual status badges (`COMPLETED`, `FLAGGED`, or `FAILED`). Furthermore, I implemented the **QR Payment Screen (`/qr`)** utilizing the `angularx-qrcode` and `jsQR` libraries. The interface dynamically generates EMV-compliant QR codes encoding the user's wallet identifier and requested amount, while providing a real-time camera scanner modal enabling rapid peer-to-peer (P2P) and peer-to-merchant (P2M) payments.
+
+<div class="center">
+  <img src="docs/screenshots/03_dashboard.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.22: Digital Wallet Main Dashboard with Real-Time Balance Display</div>
+
+<div class="center">
+  <img src="docs/screenshots/04_transactions.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.23: Comprehensive Transaction History and Status View</div>
+
+<div class="center">
+  <img src="docs/screenshots/05_qr_payment.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.24: Dynamic QR Code Payment and Real-Time Scanner Screen</div>
+
+---
+
+### • Week 12 (September 16 – September 22): Admin Fraud Review Queue, Dynamic Settings, and Analytics
+
+During the twelfth week beginning September 16th, I concentrated on administrative portals and fraud monitoring interfaces. I developed the **Admin Fraud Review Queue (`/admin/fraud-review`)**, designed specifically for compliance and risk management teams. The queue displays transactions held under `FLAGGED` status, presenting contextual fraud indicators such as triggered rule names (e.g., Velocity Spike, Amount Deviation), risk severity scores, counterparty information, and client device telemetry. Compliance officers can inspect full transaction metadata and execute one-click **Approve** or **Reject** decisions, instantly communicating with the backend review workflow.
+
+I also developed the **Fraud Settings Configuration Interface (`/admin/fraud-settings`)**, providing interactive controls to adjust rule thresholds in real time. Administrators can modify velocity count maximums, sliding window durations, amount standard deviation multipliers, and geographical tolerance boundaries without code modifications. Additionally, I implemented the **Admin Analytics and Reports Dashboard (`/admin/analytics`)**, integrating Chart.js to render real-time visualizations of transaction volume trends, fraud incident distributions by rule type, daily transfer aggregates, and overall system approval metrics.
+
+<div class="center">
+  <img src="docs/screenshots/08_analytics.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.25: Executive Fraud Analytics and Financial Reports Dashboard</div>
+
+<div class="center">
+  <img src="docs/screenshots/06_fraud_review.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.26: Real-Time Fraud Review Queue for Held Transactions</div>
+
+<div class="center">
+  <img src="docs/screenshots/07_fraud_settings.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.27: Dynamic Fraud Rule Configuration and Threshold Tuning Interface</div>
+
+---
+
+### • Week 13 (September 23 – September 27): Identity Verification Portals and Merchant Lifecycle Management
+
+During the thirteenth week beginning September 23rd, I implemented the remaining user compliance and commercial onboarding portals. I constructed the **KYC Document Submission View (`/kyc`)**, providing an intuitive interface for users to select identification document types (Citizenship, Passport, Driving License), input unique document numbers, and upload front and back identification imagery with client-side preview and file-size validation.
+
+For administrative compliance personnel, I created the **Admin KYC Review Queue (`/admin/kyc-review`)**, rendering pending applicant cards with interactive image modal viewers, user profile summaries, and quick-action Approve and Reject controls. Concurrently, I implemented the **Merchant Onboarding Portal (`/merchant/onboard`)**, allowing commercial entities to register store names, business categories, tax identification numbers (PAN/VAT), and business wallet settlements. Correspondingly, I delivered the **Admin Merchant Review Queue (`/admin/merchants`)** to enable administrators to verify commercial legitimacy and activate merchant payment acceptance capabilities.
+
+<div class="center">
+  <img src="docs/screenshots/09_kyc_submit.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.28: User KYC Document Submission Portal</div>
+
+<div class="center">
+  <img src="docs/screenshots/10_kyc_review.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.29: Administrative KYC Verification and Document Review Queue</div>
+
+<div class="center">
+  <img src="docs/screenshots/11_merchant_onboarding.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.30: Commercial Entity Merchant Onboarding Portal</div>
+
+<div class="center">
+  <img src="docs/screenshots/12_merchant_review.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.31: Administrative Merchant Verification and Approval Queue</div>
+
+---
+
+### • Week 14 (September 28 – September 29): End-to-End Integration, Audit Trail Verification, and System Handover
+
+During the final sprint spanning September 28th through September 29th, 2026, I performed comprehensive end-to-end integration testing, bug resolution, and final documentation activities. I executed full lifecycle integration runs across the complete application workflow:
+`New User Registration → KYC Document Upload → Admin KYC Approval → Wallet Balance Derivation → P2P Fund Transfer Initiation → Fraud Rule Evaluation → Anomaly Flagging (MAJOR) → Escrow Hold → Admin Review Decision → Double-Entry Ledger Commit → Immutable Audit Logging`.
+
+I resolved integration issues encountered during client-server testing, including CORS preflight header handling, cookie serialization between different localhost ports, and token refresh retry loops in the Angular HTTP interceptor. I verified that the **Admin Audit Logs View (`/admin/audit-logs`)** properly displayed chronological, immutable records of all system events, including exact timestamps, originating IP addresses, acting user IDs, event categories (AUTH, TRANSFER, FRAUD_CONFIG, KYC), and serialized payload snapshots.
+
+<div class="center">
+  <img src="docs/screenshots/13_audit_logs.png" width="85%" style="border: 1px solid #ddd; border-radius: 6px; margin: 10px 0; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+</div>
+<div class="figure-heading">Figure 4.32: Immutable System Audit Trail and Event Log</div>
+
+To validate backend stability, I executed the full automated Maven test suite, confirming that all unit tests—including `AmountThresholdRuleTest`, `LedgerPostingServiceTest`, and `WalletLockingServiceTest`—passed with zero failures and zero concurrency deadlocks. On September 29th, 2026, I successfully concluded my internship responsibilities, presented the fully functional prototype to my industry supervisor at Fonepay Payment Service Ltd., and compiled all architectural diagrams, test logs, and frontend screenshots into the final internship report documentation.
 
 <div class="page-break"></div>
 

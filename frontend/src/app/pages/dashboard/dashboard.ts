@@ -99,6 +99,10 @@ export class Dashboard implements OnInit {
     return this.authService.isAdmin;
   }
 
+  get isMerchant(): boolean {
+    return this.authService.isMerchant;
+  }
+
   statusLabel(status: string): string {
     switch (status) {
       case 'COMPLETED': return 'Completed';

@@ -33,7 +33,7 @@ export class TransactionService {
     });
   }
 
-  payBill(billerId: string, customerId: string, amount: number, pin: string): Observable<TransferResponse> {
+  payBill(billerId: string, customerId: string, amount: number, pin: string, otp?: string): Observable<TransferResponse> {
     const idempotencyKey = crypto.randomUUID();
     const fromWalletId = this.authService.walletId;
 
@@ -43,7 +43,8 @@ export class TransactionService {
       billerId,
       customerId,
       amount,
-      pin
+      pin,
+      otp
     });
   }
 }

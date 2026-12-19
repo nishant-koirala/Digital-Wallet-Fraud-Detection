@@ -1,9 +1,10 @@
 <div class="qr-container">
   <div class="header">
-    <h2>Receive via QR</h2>
+    <h2>{{ isMerchant ? 'My QR Code' : 'Pay via QR' }}</h2>
     <a href="/" class="back-link text-slate">Back to Dashboard</a>
   </div>
   
+  @if (isMerchant) {
   <div class="fonepay-qr-card">
     <div class="qr-card-header">
       <div class="brand">fonepay</div>
@@ -21,16 +22,18 @@
     </div>
     
     <div class="qr-card-footer">
-      <div class="merchant-name">My Digital Wallet</div>
+      <div class="merchant-name">Verified Merchant</div>
       <div class="wallet-id monospace" *ngIf="myWalletId()">{{ myWalletId() }}</div>
     </div>
   </div>
+  }
   
+  @if (!isMerchant) {
   <div class="upload-zone">
     <label for="qr-upload" class="upload-label text-medium">
       Scan or upload QR code to decode
     </label>
     <input type="file" id="qr-upload" accept="image/*" capture="environment" (change)="onFileSelected($event)" class="file-input">
-    
   </div>
+  }
 </div>

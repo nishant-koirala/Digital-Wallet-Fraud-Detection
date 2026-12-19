@@ -1,26 +1,49 @@
 <ng-container *ngIf="(authService.currentUser$ | async)?.role !== 'ADMIN'">
   <header class="top-bar">
-    <div class="logo">Wallet App</div>
-    <nav class="nav-links">
-      <ng-container *ngIf="authService.currentUser$ | async as user; else unauthLinks">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
-        <a routerLink="/qr" routerLinkActive="active">Send / Pay</a>
-        <a routerLink="/merchant/onboard" routerLinkActive="active" *ngIf="user.role === 'USER'">Become a Merchant</a>
-      </ng-container>
-      <ng-template #unauthLinks>
-        <a routerLink="/login" routerLinkActive="active">Login</a>
-      </ng-template>
-    </nav>
+    <div class="nav-container">
+      
+      <!-- Brand / Logo -->
+      <a routerLink="/" class="brand-logo">
+        <div class="logo-icon-wrapper">
+          <lucide-icon [img]="Wallet" class="logo-icon"></lucide-icon>
+        </div>
+        <span class="brand-name">Pay<span class="text-primary">Safe</span></span>
+      </a>
 
-    <div class="user-profile" *ngIf="authService.currentUser$ | async as user">
-      <div class="avatar">
-        {{ user.name.charAt(0) }}
+      <!-- Navigation Links -->
+      <nav class="nav-links">
+        <ng-container *ngIf="authService.currentUser$ | async as user; else unauthLinks">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">Dashboard</a>
+          <a routerLink="/qr" routerLinkActive="active" class="nav-item">Send / Pay</a>
+          <a routerLink="/merchant/onboard" routerLinkActive="active" class="nav-item" *ngIf="user.role === 'USER'">Become a Merchant</a>
+        </ng-container>
+        <ng-template #unauthLinks>
+          <a routerLink="/login" routerLinkActive="active" class="nav-item">Login</a>
+        </ng-template>
+      </nav>
+
+      <!-- User Profile & Actions -->
+      <div class="user-actions" *ngIf="authService.currentUser$ | async as user">
+        <div class="profile-pill">
+          <div class="avatar bg-primary-light text-primary">
+            {{ user.name.charAt(0) | uppercase }}
+          </div>
+          <div class="user-details">
+            <span class="user-name">
+              {{ user.name }}
+              <lucide-icon *ngIf="user.role === 'MERCHANT'" [img]="CheckCircle2" class="verified-badge" title="Verified Merchant"></lucide-icon>
+            </span>
+            <span class="user-role">{{ user.role === 'MERCHANT' ? 'Merchant Account' : 'Standard User' }}</span>
+          </div>
+        </div>
+        
+        <div class="divider"></div>
+
+        <button class="icon-btn logout-btn" (click)="logout()" title="Logout">
+          <lucide-icon [img]="LogOut"></lucide-icon>
+        </button>
       </div>
-      <span class="user-name">
-        {{ user.name }}
-        <span class="merchant-badge" *ngIf="user.role === 'MERCHANT'" title="Verified Merchant">✓</span>
-      </span>
-      <button class="logout-btn" (click)="logout()">Logout</button>
+
     </div>
   </header>
 </ng-container>

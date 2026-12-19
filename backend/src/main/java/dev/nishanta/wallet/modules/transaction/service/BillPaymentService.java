@@ -37,7 +37,7 @@ public class BillPaymentService {
                 null,
                 null,
                 null,
-                null,
+                request.otp(),
                 request.pin()
         );
 

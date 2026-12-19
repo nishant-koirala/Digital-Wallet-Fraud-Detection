@@ -3,7 +3,6 @@ import { Injectable, inject } from '@angular/core';
 import { Subject } from 'rxjs';
 import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
-import { AuthService } from './auth.service';
 
 export interface NotificationMessage {
   message: string;
@@ -16,7 +15,7 @@ export interface NotificationMessage {
 })
 export class NotificationService {
   private client: Client;
-  private authService = inject(AuthService);
+  private walletId: string | null = null;
   
   public notifications = new Subject<NotificationMessage>();
 
@@ -24,9 +23,8 @@ export class NotificationService {
     this.client = new Client({
       webSocketFactory: () => new SockJS(environment.wsUrl),
       onConnect: () => {
-        const walletId = this.authService.walletId;
-        if (walletId) {
-          this.client.subscribe(`/topic/notifications/${walletId}`, (message) => {
+        if (this.walletId) {
+          this.client.subscribe(`/topic/notifications/${this.walletId}`, (message) => {
             if (message.body) {
               this.notifications.next(JSON.parse(message.body));
             }
@@ -40,7 +38,8 @@ export class NotificationService {
     });
   }
 
-  connect() {
+  connect(walletId: string) {
+    this.walletId = walletId;
     if (!this.client.active) {
       this.client.activate();
     }

@@ -9,6 +9,7 @@ public record BillPaymentRequest(
         String billerId,
         String customerId,
         BigDecimal amount,
-        String pin
+        String pin,
+        String otp
 ) {
 }

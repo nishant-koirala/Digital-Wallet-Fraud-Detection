@@ -1,35 +1,101 @@
-<div class="header">
-  <h2>Pay Utility Bills</h2>
-  <a href="/" class="back-link text-slate">Back to Dashboard</a>
-</div>
-
-<div class="card form-card">
-  <div class="form-group" style="margin-bottom: 20px;">
-    <label class="text-slate" style="display: block; margin-bottom: 8px;">Select Biller</label>
-    <select class="search-input" style="width: 100%;" [ngModel]="billerId()" (ngModelChange)="billerId.set($event)">
-      <option value="electricity">Electricity (NEA)</option>
-      <option value="water">Khanepani</option>
-      <option value="isp">Internet (WorldLink, Vianet)</option>
-      <option value="airlines">Airlines</option>
-    </select>
+<div class="pay-bills-container">
+  <div class="header">
+    <button class="back-button" (click)="step() === 'details' ? null : step.set('details')" [routerLink]="step() === 'details' ? '/' : null">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <h2>Pay Utility Bills</h2>
   </div>
 
-  <div class="form-group" style="margin-bottom: 20px;">
-    <label class="text-slate" style="display: block; margin-bottom: 8px;">Customer ID / Account Number</label>
-    <input type="text" class="search-input" style="width: 100%;" placeholder="e.g. 123456789" [ngModel]="customerId()" (ngModelChange)="customerId.set($event)">
-  </div>
+  <div class="card form-card">
+    
+    <!-- STEP 1: BILL DETAILS -->
+    <div *ngIf="step() === 'details'" class="step-container slide-in">
+      <div class="icon-header">
+        <div class="icon-circle">
+          <i class="fas fa-file-invoice-dollar"></i>
+        </div>
+        <h3>Biller Details</h3>
+        <p class="subtitle">Select a biller and enter your account information</p>
+      </div>
 
-  <div class="form-group" style="margin-bottom: 30px;">
-    <label class="text-slate" style="display: block; margin-bottom: 8px;">Amount</label>
-    <input type="number" class="search-input" style="width: 100%;" placeholder="e.g. 1500" [ngModel]="amount()" (ngModelChange)="amount.set($event)">
-  </div>
+      <div class="form-group">
+        <label>Select Biller</label>
+        <select class="input-field" [ngModel]="billerId()" (ngModelChange)="billerId.set($event)">
+          <option value="electricity">Electricity (NEA)</option>
+          <option value="water">Khanepani</option>
+          <option value="isp">Internet (WorldLink, Vianet)</option>
+          <option value="airlines">Airlines</option>
+        </select>
+      </div>
 
-  <div class="form-group" style="margin-bottom: 30px;">
-    <label class="text-slate" style="display: block; margin-bottom: 8px;">Transaction PIN</label>
-    <input type="password" class="search-input" style="width: 100%;" placeholder="4-digit PIN" maxlength="4" [ngModel]="pin()" (ngModelChange)="pin.set($event)">
-  </div>
+      <div class="form-group">
+        <label>Customer ID / Account Number</label>
+        <input type="text" class="input-field" placeholder="e.g. 123456789" [ngModel]="customerId()" (ngModelChange)="customerId.set($event)">
+      </div>
 
-  <button class="btn btn-primary" style="width: 100%;" [disabled]="isSubmitting() || !customerId() || !amount() || !pin()" (click)="submitPayment()">
-    {{ isSubmitting() ? 'Processing...' : 'Pay Bill' }}
-  </button>
+      <div class="form-group">
+        <label>Amount (NPR)</label>
+        <div class="input-with-icon">
+          <i class="fas fa-rupee-sign"></i>
+          <input type="number" class="input-field pl-40" placeholder="0.00" [ngModel]="amount()" (ngModelChange)="amount.set($event)">
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-block mt-4" [disabled]="!customerId() || !amount()" (click)="nextToPin()">
+        Continue
+      </button>
+    </div>
+
+    <!-- STEP 2: PIN VERIFICATION -->
+    <div *ngIf="step() === 'pin'" class="step-container slide-in">
+      <div class="icon-header">
+        <div class="icon-circle bg-blue">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3>Confirm Payment</h3>
+        <p class="subtitle">Enter your 4-digit transaction PIN</p>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Paying</span>
+          <span class="fw-bold">{{ billerId() | titlecase }}</span>
+        </div>
+        <div class="summary-row">
+          <span>Amount</span>
+          <span class="fw-bold text-primary">Rs. {{ amount() }}</span>
+        </div>
+      </div>
+
+      <div class="form-group center-pin">
+        <input type="password" class="pin-input" placeholder="••••" maxlength="4" [ngModel]="pin()" (ngModelChange)="pin.set($event)">
+      </div>
+
+      <button class="btn btn-primary btn-block mt-4" [disabled]="isSubmitting() || pin().length < 4" (click)="submitPayment()">
+        <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting()"></i>
+        <span *ngIf="!isSubmitting()">Pay Rs. {{ amount() }}</span>
+      </button>
+    </div>
+
+    <!-- STEP 3: OTP VERIFICATION (Fraud Detection) -->
+    <div *ngIf="step() === 'otp'" class="step-container slide-in">
+      <div class="icon-header">
+        <div class="icon-circle bg-warning">
+          <i class="fas fa-shield-alt"></i>
+        </div>
+        <h3>Security Verification</h3>
+        <p class="subtitle">Unusual activity detected. Please enter the OTP sent to your email.</p>
+      </div>
+
+      <div class="form-group center-pin">
+        <input type="text" class="pin-input otp-input" placeholder="••••••" maxlength="6" [ngModel]="otp()" (ngModelChange)="otp.set($event)">
+      </div>
+
+      <button class="btn btn-warning btn-block mt-4" [disabled]="isSubmitting() || otp().length < 6" (click)="submitPayment()">
+        <i class="fas fa-spinner fa-spin" *ngIf="isSubmitting()"></i>
+        <span *ngIf="!isSubmitting()">Verify & Pay</span>
+      </button>
+    </div>
+
+  </div>
 </div>

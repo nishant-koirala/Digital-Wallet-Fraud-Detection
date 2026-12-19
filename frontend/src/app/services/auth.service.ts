@@ -31,7 +31,7 @@ export class AuthService {
       const auth = JSON.parse(saved);
       this.currentUserSubject.next(auth);
       this.currentUserSubject.next(auth);
-      this.notificationService.connect();
+      this.notificationService.connect(auth.walletId);
     }
   }
 
@@ -41,6 +41,10 @@ export class AuthService {
 
   get isAdmin(): boolean {
     return this.currentUserSubject.value?.role === 'ADMIN';
+  }
+
+  get isMerchant(): boolean {
+    return this.currentUserSubject.value?.role === 'MERCHANT';
   }
 
   setPendingAuthRequest(request: any) {
@@ -82,6 +86,6 @@ export class AuthService {
   private setSession(authResult: AuthResponse) {
     localStorage.setItem('auth_user', JSON.stringify(authResult));
     this.currentUserSubject.next(authResult);
-    this.notificationService.connect();
+    this.notificationService.connect(authResult.walletId);
   }
 }

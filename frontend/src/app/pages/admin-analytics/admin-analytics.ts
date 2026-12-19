@@ -32,7 +32,7 @@ export class AdminAnalytics implements OnInit, AfterViewInit {
       next: (res) => {
         this.stats.set(res);
         this.isLoading.set(false);
-        this.renderCharts();
+        setTimeout(() => this.renderCharts(), 0);
       },
       error: (err) => {
         console.error('Failed to load stats', err);

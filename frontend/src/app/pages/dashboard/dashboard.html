@@ -1,83 +1,100 @@
 <div class="dashboard-container">
   <div class="dashboard-header">
-    <div class="balance-card">
-      <div class="balance-label" style="display: flex; align-items: center; justify-content: space-between;">
-        Available Balance
-        <button (click)="toggleBalance()" style="background: none; border: none; color: white; cursor: pointer;">
-          <lucide-icon [img]="showBalance() ? EyeOff : Eye" style="width: 1.2rem; height: 1.2rem;"></lucide-icon>
-        </button>
-      </div>
-      <div class="balance-figure">
-        @if (showBalance()) {
-          Rs. {{ displayBalance() | number:'1.2-2' }}
-        } @else {
-          Rs. •••••••
-        }
-      </div>
+  <!-- Premium Balance Card -->
+  <div class="balance-card premium-gradient">
+    <div class="balance-label">
+      <span>Available Balance</span>
+      <button (click)="toggleBalance()" class="toggle-btn">
+        <lucide-icon [img]="showBalance() ? EyeOff : Eye" class="icon-sm"></lucide-icon>
+      </button>
+    </div>
+    <div class="balance-figure">
+      @if (showBalance()) {
+        <span class="currency">Rs.</span> {{ displayBalance() | number:'1.2-2' }}
+      } @else {
+        <span class="currency">Rs.</span> •••••••
+      }
+    </div>
+    
+    <!-- Decorative elements -->
+    <div class="glass-circle circle-1"></div>
+    <div class="glass-circle circle-2"></div>
   </div>
   </div>
 
+  <!-- Quick Actions Grid -->
   <div class="quick-actions-section">
-    <h3>Quick Actions</h3>
+    <h3 class="section-title">Quick Actions</h3>
     <div class="quick-actions">
-      <button class="action-card" (click)="openTransferModal()">
-        <lucide-icon [img]="Send" class="action-icon"></lucide-icon>
-        <span>Send</span>
-      </button>
-      <button class="action-card" (click)="openDepositModal()">
-        <lucide-icon [img]="Download" class="action-icon"></lucide-icon>
-        <span>Deposit</span>
-      </button>
       <button class="action-card" (click)="openWithdrawModal()">
-        <lucide-icon [img]="Upload" class="action-icon"></lucide-icon>
+        <div class="icon-wrapper bg-purple-light"><lucide-icon [img]="Upload" class="action-icon text-purple"></lucide-icon></div>
         <span>Withdraw</span>
       </button>
-      <a routerLink="/pay-bills" class="action-card">
-        <lucide-icon [img]="Receipt" class="action-icon"></lucide-icon>
-        <span>Pay Bills</span>
-      </a>
-      <a routerLink="/qr" class="action-card">
-        <lucide-icon [img]="QrCode" class="action-icon"></lucide-icon>
-        <span>Pay QR</span>
-      </a>
+
       <a routerLink="/profile" class="action-card">
-        <lucide-icon [img]="User" class="action-icon"></lucide-icon>
+        <div class="icon-wrapper bg-gray-light"><lucide-icon [img]="User" class="action-icon text-gray"></lucide-icon></div>
         <span>Profile</span>
       </a>
-      <a routerLink="/kyc" class="action-card">
-        <lucide-icon [img]="FileText" class="action-icon"></lucide-icon>
-        <span>KYC</span>
-      </a>
+
+      @if (isMerchant) {
+        <a routerLink="/qr" class="action-card">
+          <div class="icon-wrapper bg-teal-light"><lucide-icon [img]="QrCode" class="action-icon text-teal"></lucide-icon></div>
+          <span>My QR</span>
+        </a>
+      }
+
+      @if (!isMerchant) {
+        <button class="action-card" (click)="openTransferModal()">
+          <div class="icon-wrapper bg-blue-light"><lucide-icon [img]="Send" class="action-icon text-blue"></lucide-icon></div>
+          <span>Send</span>
+        </button>
+        <button class="action-card" (click)="openDepositModal()">
+          <div class="icon-wrapper bg-green-light"><lucide-icon [img]="Download" class="action-icon text-green"></lucide-icon></div>
+          <span>Deposit</span>
+        </button>
+        <a routerLink="/pay-bills" class="action-card">
+          <div class="icon-wrapper bg-orange-light"><lucide-icon [img]="Receipt" class="action-icon text-orange"></lucide-icon></div>
+          <span>Pay Bills</span>
+        </a>
+        <a routerLink="/qr" class="action-card">
+          <div class="icon-wrapper bg-teal-light"><lucide-icon [img]="QrCode" class="action-icon text-teal"></lucide-icon></div>
+          <span>Pay QR</span>
+        </a>
+        <a routerLink="/kyc" class="action-card">
+          <div class="icon-wrapper bg-rose-light"><lucide-icon [img]="FileText" class="action-icon text-rose"></lucide-icon></div>
+          <span>KYC</span>
+        </a>
+      }
     </div>
   </div>
 
   @if (isAdmin) {
-    <div class="admin-section" style="margin-top: 2rem;">
-      <h3>Admin Controls</h3>
+    <div class="admin-section">
+      <h3 class="section-title text-danger">Admin Controls</h3>
       <div class="quick-actions">
-        <a routerLink="/admin" class="action-card" style="border: 1px solid var(--danger); background-color: rgba(239, 68, 68, 0.05);">
-          <lucide-icon [img]="ShieldCheck" class="action-icon" style="color: var(--danger);"></lucide-icon>
-          <span style="color: var(--danger); font-weight: 600;">Admin Dashboard</span>
+        <a routerLink="/admin" class="action-card danger-card">
+          <div class="icon-wrapper bg-danger-light"><lucide-icon [img]="ShieldCheck" class="action-icon text-danger"></lucide-icon></div>
+          <span class="text-danger fw-600">Admin Dashboard</span>
         </a>
       </div>
     </div>
   }
 
+  <!-- Recent Transactions -->
   <div class="recent-transactions">
     <div class="list-header">
-      <h2>Recent Transactions</h2>
-      
+      <h2 class="section-title">Recent Transactions</h2>
       <div class="filters">
-        <a routerLink="/transactions" class="btn btn-primary btn-sm">View All</a>
+        <a routerLink="/transactions" class="btn btn-outline-primary btn-sm rounded-pill">View All</a>
       </div>
     </div>
 
     <ul class="transaction-list">
       @for (t of filteredTransactions(); track t.id) {
         <li class="transaction-row" (click)="openTransaction(t)">
-          <div class="tx-left" style="display: flex; align-items: center; gap: 1rem;">
-            <div class="icon-circle" [class.outgoing]="t.isOutgoing">
-              <lucide-icon [img]="t.isOutgoing ? Upload : Download" style="width: 1.2rem; height: 1.2rem;"></lucide-icon>
+          <div class="tx-left">
+            <div class="tx-icon-circle" [class.outgoing]="t.isOutgoing">
+              <lucide-icon [img]="t.isOutgoing ? Upload : Download" class="icon-sm"></lucide-icon>
             </div>
             <div class="details">
               <span class="name">{{ t.name }}</span>
@@ -97,12 +114,16 @@
         </li>
       }
       @empty {
-        <li class="empty-state">No transactions found.</li>
+        <li class="empty-state">
+          <div class="empty-icon"><lucide-icon [img]="FileText"></lucide-icon></div>
+          <p>No transactions found.</p>
+        </li>
       }
     </ul>
   </div>
 </div>
 
+<!-- Modals remain the same -->
 @if (selectedTransaction()) {
   <app-modal title="Transaction Details" (close)="closeTransaction()">
     <div class="drawer-amount" [class.positive]="selectedTransaction()!.amount > 0">
@@ -138,7 +159,7 @@
 @if (showDepositModal()) {
   <app-modal title="Deposit Funds" width="400px" (close)="closeDepositModal()">
     <div class="form-group">
-      <label>Amount</label>
+      <label>Amount (Rs.)</label>
       <input type="number" class="form-control" placeholder="e.g. 1000" [ngModel]="depositAmount()" (ngModelChange)="depositAmount.set($event)">
     </div>
     <button class="btn btn-primary btn-block" (click)="submitDeposit()" [disabled]="isSubmitting()">
@@ -150,7 +171,7 @@
 @if (showWithdrawModal()) {
   <app-modal title="Withdraw Funds" width="400px" (close)="closeWithdrawModal()">
     <div class="form-group">
-      <label>Amount</label>
+      <label>Amount (Rs.)</label>
       <input type="number" class="form-control" placeholder="e.g. 1000" [ngModel]="withdrawAmount()" (ngModelChange)="withdrawAmount.set($event)">
     </div>
     <div class="form-group">
@@ -177,8 +198,8 @@
     </div>
     }
     <div class="form-group">
-      <label>Amount</label>
-      <input type="number" class="form-control" placeholder="Rs. 0.00" [ngModel]="transferAmount()" (ngModelChange)="transferAmount.set($event)" [disabled]="showOtpField()">
+      <label>Amount (Rs.)</label>
+      <input type="number" class="form-control" placeholder="0.00" [ngModel]="transferAmount()" (ngModelChange)="transferAmount.set($event)" [disabled]="showOtpField()">
     </div>
     <div class="form-group">
       <label>Transaction PIN</label>

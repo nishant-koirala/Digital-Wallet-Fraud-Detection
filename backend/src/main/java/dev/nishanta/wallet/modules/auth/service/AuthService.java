@@ -105,7 +105,8 @@ public class AuthService {
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() -> new NotFoundException("User not found"));
 
-        Wallet wallet = walletRepository.findByUserIdAndType(user.getId(), WalletType.PERSONAL)
+        WalletType expectedType = (user.getRole() == Role.MERCHANT) ? WalletType.MERCHANT : WalletType.PERSONAL;
+        Wallet wallet = walletRepository.findByUserIdAndType(user.getId(), expectedType)
                 .orElseThrow(() -> new NotFoundException("Wallet not found"));
 
         if (deviceId != null && ipAddress != null) {
@@ -139,7 +140,9 @@ public class AuthService {
         
         User user = userRepository.findByEmail(username)
                 .orElseThrow(() -> new dev.nishanta.wallet.common.exception.NotFoundException("User not found"));
-        Wallet wallet = walletRepository.findByUserIdAndType(user.getId(), WalletType.PERSONAL)
+        
+        WalletType expectedType = (user.getRole() == Role.MERCHANT) ? WalletType.MERCHANT : WalletType.PERSONAL;
+        Wallet wallet = walletRepository.findByUserIdAndType(user.getId(), expectedType)
                 .orElseThrow(() -> new dev.nishanta.wallet.common.exception.NotFoundException("Wallet not found"));
                 
         String newAccessToken = jwtUtil.generateToken(user.getEmail(), user.getRole().name(), wallet.getId().toString());

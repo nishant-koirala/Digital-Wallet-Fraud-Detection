@@ -24,7 +24,7 @@ export class QrScreen implements OnInit {
   ngOnInit() {
     this.authService.currentUser$.subscribe({
       next: (user: any) => {
-        if (user && user.walletId) {
+        if (user && user.walletId && this.isMerchant) {
           this.walletService.getQrPayload().subscribe({
             next: (res) => this.myWalletId.set(res.qrPayload),
             error: () => this.toastService.error('Failed to load QR code')
@@ -63,5 +63,8 @@ export class QrScreen implements OnInit {
       };
       reader.readAsDataURL(file);
     }
+  }
+  get isMerchant(): boolean {
+    return this.authService.isMerchant;
   }
 }

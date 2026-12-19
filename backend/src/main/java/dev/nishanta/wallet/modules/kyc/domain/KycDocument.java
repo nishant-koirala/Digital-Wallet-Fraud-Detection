@@ -4,6 +4,8 @@ import dev.nishanta.wallet.modules.user.domain.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -14,6 +16,7 @@ public class KycDocument {
 
     @Id
     @GeneratedValue
+    @JdbcTypeCode(SqlTypes.CHAR)
     private UUID id;
 
     @OneToOne
@@ -22,7 +25,10 @@ public class KycDocument {
 
     private String documentType;
     private String documentNumber;
+    @Column(columnDefinition = "LONGTEXT")
     private String frontImageUrl;
+    
+    @Column(columnDefinition = "LONGTEXT")
     private String backImageUrl;
 
     @Enumerated(EnumType.STRING)
